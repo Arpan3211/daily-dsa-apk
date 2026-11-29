@@ -1,119 +1,61 @@
 {
-  "date": "2026-11-28",
-  "id": "3947",
-  "title": "Maximum Number of Items From Sale II",
-  "difficulty": "Medium",
-  "link": "https://leetcode.com/problems/maximum-number-of-items-from-sale-ii/",
+  "date": "2026-11-29",
+  "id": "2076",
+  "title": "Process Restricted Friend Requests",
+  "difficulty": "Hard",
+  "link": "https://leetcode.com/problems/process-restricted-friend-requests/",
   "topics": [
-    "Array",
-    "Greedy",
-    "Sorting",
-    "Heap (Priority Queue)"
+    "Union-Find",
+    "Graph Theory"
   ],
   "blocks": [
     {
       "t": "text",
-      "v": "You are given a 2D integer array items, where items[i] = [factori, pricei] represents the i^th item. You are also given an integer budget."
+      "v": "You are given an integer n indicating the number of people in a network. Each person is labeled from 0 to n - 1."
     },
     {
       "t": "text",
-      "v": "There are unlimited copies of each item available for purchase. You may buy any number of copies of any items such that the total cost of the purchased copies is at most budget."
+      "v": "You are also given a 0-indexed 2D integer array restrictions, where restrictions[i] = [xi, yi] means that person xi and person yi cannot become friends, either directly or indirectly through other people."
     },
     {
       "t": "text",
-      "v": "After buying items, you may receive free copies according to the following rules:"
+      "v": "Initially, no one is friends with each other. You are given a list of friend requests as a 0-indexed 2D integer array requests, where requests[j] = [uj, vj] is a friend request between person uj and person vj."
     },
     {
       "t": "text",
-      "v": "• Each purchased copy of item i can give you at most one free copy of another item j."
+      "v": "A friend request is successful if uj and vj can be friends. Each friend request is processed in the given order (i.e., requests[j] occurs before requests[j + 1]), and upon a successful request, uj and vj become direct friends for all future friend requests."
     },
     {
       "t": "text",
-      "v": "• The free item must satisfy i != j and factori divides factorj."
+      "v": "Return a boolean array result, where each result[j] is true if the j^th friend request is successful or false if it is not."
     },
     {
       "t": "text",
-      "v": "• For each ordered pair (i, j), you can receive a free copy of item j from purchases of item i at most once, regardless of how many copies of item i you buy."
-    },
-    {
-      "t": "text",
-      "v": "• The same item j can be received multiple times for free if it is received from purchases of different item types."
-    },
-    {
-      "t": "text",
-      "v": "Return the maximum total number of item copies you can obtain, including both purchased copies and free copies, while spending at most budget on purchased items."
+      "v": "Note: If uj and vj are already direct friends, the request is still successful."
     },
     {
       "t": "text",
       "v": "Example 1:"
     },
     {
-      "t": "text",
-      "v": "Input: items = [[1,6],[2,4],[3,5]], budget = 19"
-    },
-    {
-      "t": "text",
-      "v": "Output: 5"
-    },
-    {
-      "t": "text",
-      "v": "Explanation:"
-    },
-    {
-      "t": "text",
-      "v": "• You can buy 2 copies of item 0 and 1 copy of item 1 for a total cost of 2 * 6 + 4 = 16, which is not greater than budget = 19."
-    },
-    {
-      "t": "text",
-      "v": "• One purchased copy of item 0 gives 1 free copy of item 1, because factor0 = 1 divides factor1 = 2."
-    },
-    {
-      "t": "text",
-      "v": "• The other purchased copy of item 0 gives 1 free copy of item 2, because factor0 = 1 divides factor2 = 3."
-    },
-    {
-      "t": "text",
-      "v": "• You leave with 3 purchased copies and 2 free copies, for a total of 5 item copies."
+      "t": "code",
+      "v": "Input: n = 3, restrictions = [[0,1]], requests = [[0,2],[2,1]]\nOutput: [true,false]\nExplanation:\nRequest 0: Person 0 and person 2 can be friends, so they become direct friends. \nRequest 1: Person 2 and person 1 cannot be friends since person 0 and person 1 would be indirect friends (1--2--0)."
     },
     {
       "t": "text",
       "v": "Example 2:"
     },
     {
-      "t": "text",
-      "v": "Input: items = [[2,8],[1,10],[6,6],[4,12],[5,20],[5,17]], budget = 35"
+      "t": "code",
+      "v": "Input: n = 3, restrictions = [[0,1]], requests = [[1,2],[0,2]]\nOutput: [true,false]\nExplanation:\nRequest 0: Person 1 and person 2 can be friends, so they become direct friends.\nRequest 1: Person 0 and person 2 cannot be friends since person 0 and person 1 would be indirect friends (0--2--1)."
     },
     {
       "t": "text",
-      "v": "Output: 7"
+      "v": "Example 3:"
     },
     {
-      "t": "text",
-      "v": "Explanation:"
-    },
-    {
-      "t": "text",
-      "v": "• You can buy 2 copies of item 0, 1 copy of item 1, and 1 copy of item 2 for a total cost of 2 * 8 + 10 + 6 = 32, which is not greater than budget = 35."
-    },
-    {
-      "t": "text",
-      "v": "• One purchased copy of item 0 gives 1 free copy of item 2, because factor0 = 2 divides factor2 = 6."
-    },
-    {
-      "t": "text",
-      "v": "• The other purchased copy of item 0 gives 1 free copy of item 3, because factor0 = 2 divides factor3 = 4."
-    },
-    {
-      "t": "text",
-      "v": "• The purchased copy of item 1 gives 1 free copy of item 2, because factor1 = 1 divides factor2 = 6."
-    },
-    {
-      "t": "text",
-      "v": "• Buying item 2 gives no free copy, because factor2 = 6 does not divide the factor of any other item."
-    },
-    {
-      "t": "text",
-      "v": "• You leave with 4 purchased copies and 3 free copies, for a total of 7 item copies."
+      "t": "code",
+      "v": "Input: n = 5, restrictions = [[0,1],[1,2],[2,3]], requests = [[0,4],[1,2],[3,1],[3,4]]\nOutput: [true,false,true,false]\nExplanation:\nRequest 0: Person 0 and person 4 can be friends, so they become direct friends.\nRequest 1: Person 1 and person 2 cannot be friends since they are directly restricted.\nRequest 2: Person 3 and person 1 can be friends, so they become direct friends.\nRequest 3: Person 3 and person 4 cannot be friends since person 0 and person 1 would be indirect friends (0--4--3--1)."
     },
     {
       "t": "text",
@@ -121,23 +63,39 @@
     },
     {
       "t": "text",
-      "v": "• 1 <= items.length <= 10^5"
+      "v": "• 2 <= n <= 1000"
     },
     {
       "t": "text",
-      "v": "• items[i] = [factori, pricei]"
+      "v": "• 0 <= restrictions.length <= 1000"
     },
     {
       "t": "text",
-      "v": "• 1 <= factori <= items.length"
+      "v": "• restrictions[i].length == 2"
     },
     {
       "t": "text",
-      "v": "• 1 <= pricei <= 10^9"
+      "v": "• 0 <= xi, yi <= n - 1"
     },
     {
       "t": "text",
-      "v": "• 1 <= budget <= 10^9"
+      "v": "• xi != yi"
+    },
+    {
+      "t": "text",
+      "v": "• 1 <= requests.length <= 1000"
+    },
+    {
+      "t": "text",
+      "v": "• requests[j].length == 2"
+    },
+    {
+      "t": "text",
+      "v": "• 0 <= uj, vj <= n - 1"
+    },
+    {
+      "t": "text",
+      "v": "• uj != vj"
     }
   ]
 }
