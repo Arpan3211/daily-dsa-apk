@@ -1,37 +1,38 @@
 {
-  "date": "2026-11-29",
-  "id": "2076",
-  "title": "Process Restricted Friend Requests",
-  "difficulty": "Hard",
-  "link": "https://leetcode.com/problems/process-restricted-friend-requests/",
+  "date": "2026-11-30",
+  "id": "1357",
+  "title": "Apply Discount Every n Orders",
+  "difficulty": "Medium",
+  "link": "https://leetcode.com/problems/apply-discount-every-n-orders/",
   "topics": [
-    "Union-Find",
-    "Graph Theory"
+    "Array",
+    "Hash Table",
+    "Design"
   ],
   "blocks": [
     {
       "t": "text",
-      "v": "You are given an integer n indicating the number of people in a network. Each person is labeled from 0 to n - 1."
+      "v": "There is a supermarket that is frequented by many customers. The products sold at the supermarket are represented as two parallel integer arrays products and prices, where the i^th product has an ID of products[i] and a price of prices[i]."
     },
     {
       "t": "text",
-      "v": "You are also given a 0-indexed 2D integer array restrictions, where restrictions[i] = [xi, yi] means that person xi and person yi cannot become friends, either directly or indirectly through other people."
+      "v": "When a customer is paying, their bill is represented as two parallel integer arrays product and amount, where the j^th product they purchased has an ID of product[j], and amount[j] is how much of the product they bought. Their subtotal is calculated as the sum of each amount[j] * (price of the j^th product)."
     },
     {
       "t": "text",
-      "v": "Initially, no one is friends with each other. You are given a list of friend requests as a 0-indexed 2D integer array requests, where requests[j] = [uj, vj] is a friend request between person uj and person vj."
+      "v": "The supermarket decided to have a sale. Every n^th customer paying for their groceries will be given a percentage discount. The discount amount is given by discount, where they will be given discount percent off their subtotal. More formally, if their subtotal is bill, then they would actually pay bill * ((100 - discount) / 100)."
     },
     {
       "t": "text",
-      "v": "A friend request is successful if uj and vj can be friends. Each friend request is processed in the given order (i.e., requests[j] occurs before requests[j + 1]), and upon a successful request, uj and vj become direct friends for all future friend requests."
+      "v": "Implement the Cashier class:"
     },
     {
       "t": "text",
-      "v": "Return a boolean array result, where each result[j] is true if the j^th friend request is successful or false if it is not."
+      "v": "• Cashier(int n, int discount, int[] products, int[] prices) Initializes the object with n, the discount, and the products and their prices."
     },
     {
       "t": "text",
-      "v": "Note: If uj and vj are already direct friends, the request is still successful."
+      "v": "• double getBill(int[] product, int[] amount) Returns the final total of the bill with the discount applied (if any). Answers within 10^-5 of the actual value will be accepted."
     },
     {
       "t": "text",
@@ -39,23 +40,7 @@
     },
     {
       "t": "code",
-      "v": "Input: n = 3, restrictions = [[0,1]], requests = [[0,2],[2,1]]\nOutput: [true,false]\nExplanation:\nRequest 0: Person 0 and person 2 can be friends, so they become direct friends. \nRequest 1: Person 2 and person 1 cannot be friends since person 0 and person 1 would be indirect friends (1--2--0)."
-    },
-    {
-      "t": "text",
-      "v": "Example 2:"
-    },
-    {
-      "t": "code",
-      "v": "Input: n = 3, restrictions = [[0,1]], requests = [[1,2],[0,2]]\nOutput: [true,false]\nExplanation:\nRequest 0: Person 1 and person 2 can be friends, so they become direct friends.\nRequest 1: Person 0 and person 2 cannot be friends since person 0 and person 1 would be indirect friends (0--2--1)."
-    },
-    {
-      "t": "text",
-      "v": "Example 3:"
-    },
-    {
-      "t": "code",
-      "v": "Input: n = 5, restrictions = [[0,1],[1,2],[2,3]], requests = [[0,4],[1,2],[3,1],[3,4]]\nOutput: [true,false,true,false]\nExplanation:\nRequest 0: Person 0 and person 4 can be friends, so they become direct friends.\nRequest 1: Person 1 and person 2 cannot be friends since they are directly restricted.\nRequest 2: Person 3 and person 1 can be friends, so they become direct friends.\nRequest 3: Person 3 and person 4 cannot be friends since person 0 and person 1 would be indirect friends (0--4--3--1)."
+      "v": "Input\n[\"Cashier\",\"getBill\",\"getBill\",\"getBill\",\"getBill\",\"getBill\",\"getBill\",\"getBill\"]\n[[3,50,[1,2,3,4,5,6,7],[100,200,300,400,300,200,100]],[[1,2],[1,2]],[[3,7],[10,10]],[[1,2,3,4,5,6,7],[1,1,1,1,1,1,1]],[[4],[10]],[[7,3],[10,10]],[[7,5,3,1,6,4,2],[10,10,10,9,9,9,7]],[[2,3,5],[5,3,2]]]\nOutput\n[null,500.0,4000.0,800.0,4000.0,4000.0,7350.0,2500.0]\nExplanation\nCashier cashier = new Cashier(3,50,[1,2,3,4,5,6,7],[100,200,300,400,300,200,100]);\ncashier.getBill([1,2],[1,2]);                        // return 500.0. 1^st customer, no discount.\n                                                     // bill = 1 * 100 + 2 * 200 = 500.\ncashier.getBill([3,7],[10,10]);                      // return 4000.0. 2^nd customer, no discount.\n                                                     // bill = 10 * 300 + 10 * 100 = 4000.\ncashier.getBill([1,2,3,4,5,6,7],[1,1,1,1,1,1,1]);    // return 800.0. 3^rd customer, 50% discount.\n                                                     // Original bill = 1600\n                                                     // Actual bill = 1600 * ((100 - 50) / 100) = 800.\ncashier.getBill([4],[10]);                           // return 4000.0. 4^th customer, no discount.\ncashier.getBill([7,3],[10,10]);                      // return 4000.0. 5^th customer, no discount.\ncashier.getBill([7,5,3,1,6,4,2],[10,10,10,9,9,9,7]); // return 7350.0. 6^th customer, 50% discount.\n                                                     // Original bill = 14700, but with\n                                                     // Actual bill = 14700 * ((100 - 50) / 100) = 7350.\ncashier.getBill([2,3,5],[5,3,2]);                    // return 2500.0.  7^th customer, no discount."
     },
     {
       "t": "text",
@@ -63,39 +48,59 @@
     },
     {
       "t": "text",
-      "v": "• 2 <= n <= 1000"
+      "v": "• 1 <= n <= 10^4"
     },
     {
       "t": "text",
-      "v": "• 0 <= restrictions.length <= 1000"
+      "v": "• 0 <= discount <= 100"
     },
     {
       "t": "text",
-      "v": "• restrictions[i].length == 2"
+      "v": "• 1 <= products.length <= 200"
     },
     {
       "t": "text",
-      "v": "• 0 <= xi, yi <= n - 1"
+      "v": "• prices.length == products.length"
     },
     {
       "t": "text",
-      "v": "• xi != yi"
+      "v": "• 1 <= products[i] <= 200"
     },
     {
       "t": "text",
-      "v": "• 1 <= requests.length <= 1000"
+      "v": "• 1 <= prices[i] <= 1000"
     },
     {
       "t": "text",
-      "v": "• requests[j].length == 2"
+      "v": "• The elements in products are unique."
     },
     {
       "t": "text",
-      "v": "• 0 <= uj, vj <= n - 1"
+      "v": "• 1 <= product.length <= products.length"
     },
     {
       "t": "text",
-      "v": "• uj != vj"
+      "v": "• amount.length == product.length"
+    },
+    {
+      "t": "text",
+      "v": "• product[j] exists in products."
+    },
+    {
+      "t": "text",
+      "v": "• 1 <= amount[j] <= 1000"
+    },
+    {
+      "t": "text",
+      "v": "• The elements of product are unique."
+    },
+    {
+      "t": "text",
+      "v": "• At most 1000 calls will be made to getBill."
+    },
+    {
+      "t": "text",
+      "v": "• Answers within 10^-5 of the actual value will be accepted."
     }
   ]
 }
