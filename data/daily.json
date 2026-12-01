@@ -1,38 +1,27 @@
 {
-  "date": "2026-11-30",
-  "id": "1357",
-  "title": "Apply Discount Every n Orders",
+  "date": "2026-12-01",
+  "id": "1201",
+  "title": "Ugly Number III",
   "difficulty": "Medium",
-  "link": "https://leetcode.com/problems/apply-discount-every-n-orders/",
+  "link": "https://leetcode.com/problems/ugly-number-iii/",
   "topics": [
-    "Array",
-    "Hash Table",
-    "Design"
+    "Math",
+    "Binary Search",
+    "Combinatorics",
+    "Number Theory",
+    "Least Common Multiple",
+    "Euclidean Algorithm",
+    "Greatest Common Divisor",
+    "Inclusion-Exclusion Principle"
   ],
   "blocks": [
     {
       "t": "text",
-      "v": "There is a supermarket that is frequented by many customers. The products sold at the supermarket are represented as two parallel integer arrays products and prices, where the i^th product has an ID of products[i] and a price of prices[i]."
+      "v": "An ugly number is a positive integer that is divisible by a, b, or c."
     },
     {
       "t": "text",
-      "v": "When a customer is paying, their bill is represented as two parallel integer arrays product and amount, where the j^th product they purchased has an ID of product[j], and amount[j] is how much of the product they bought. Their subtotal is calculated as the sum of each amount[j] * (price of the j^th product)."
-    },
-    {
-      "t": "text",
-      "v": "The supermarket decided to have a sale. Every n^th customer paying for their groceries will be given a percentage discount. The discount amount is given by discount, where they will be given discount percent off their subtotal. More formally, if their subtotal is bill, then they would actually pay bill * ((100 - discount) / 100)."
-    },
-    {
-      "t": "text",
-      "v": "Implement the Cashier class:"
-    },
-    {
-      "t": "text",
-      "v": "• Cashier(int n, int discount, int[] products, int[] prices) Initializes the object with n, the discount, and the products and their prices."
-    },
-    {
-      "t": "text",
-      "v": "• double getBill(int[] product, int[] amount) Returns the final total of the bill with the discount applied (if any). Answers within 10^-5 of the actual value will be accepted."
+      "v": "Given four integers n, a, b, and c, return the n^th ugly number."
     },
     {
       "t": "text",
@@ -40,7 +29,23 @@
     },
     {
       "t": "code",
-      "v": "Input\n[\"Cashier\",\"getBill\",\"getBill\",\"getBill\",\"getBill\",\"getBill\",\"getBill\",\"getBill\"]\n[[3,50,[1,2,3,4,5,6,7],[100,200,300,400,300,200,100]],[[1,2],[1,2]],[[3,7],[10,10]],[[1,2,3,4,5,6,7],[1,1,1,1,1,1,1]],[[4],[10]],[[7,3],[10,10]],[[7,5,3,1,6,4,2],[10,10,10,9,9,9,7]],[[2,3,5],[5,3,2]]]\nOutput\n[null,500.0,4000.0,800.0,4000.0,4000.0,7350.0,2500.0]\nExplanation\nCashier cashier = new Cashier(3,50,[1,2,3,4,5,6,7],[100,200,300,400,300,200,100]);\ncashier.getBill([1,2],[1,2]);                        // return 500.0. 1^st customer, no discount.\n                                                     // bill = 1 * 100 + 2 * 200 = 500.\ncashier.getBill([3,7],[10,10]);                      // return 4000.0. 2^nd customer, no discount.\n                                                     // bill = 10 * 300 + 10 * 100 = 4000.\ncashier.getBill([1,2,3,4,5,6,7],[1,1,1,1,1,1,1]);    // return 800.0. 3^rd customer, 50% discount.\n                                                     // Original bill = 1600\n                                                     // Actual bill = 1600 * ((100 - 50) / 100) = 800.\ncashier.getBill([4],[10]);                           // return 4000.0. 4^th customer, no discount.\ncashier.getBill([7,3],[10,10]);                      // return 4000.0. 5^th customer, no discount.\ncashier.getBill([7,5,3,1,6,4,2],[10,10,10,9,9,9,7]); // return 7350.0. 6^th customer, 50% discount.\n                                                     // Original bill = 14700, but with\n                                                     // Actual bill = 14700 * ((100 - 50) / 100) = 7350.\ncashier.getBill([2,3,5],[5,3,2]);                    // return 2500.0.  7^th customer, no discount."
+      "v": "Input: n = 3, a = 2, b = 3, c = 5\nOutput: 4\nExplanation: The ugly numbers are 2, 3, 4, 5, 6, 8, 9, 10... The 3^rd is 4."
+    },
+    {
+      "t": "text",
+      "v": "Example 2:"
+    },
+    {
+      "t": "code",
+      "v": "Input: n = 4, a = 2, b = 3, c = 4\nOutput: 6\nExplanation: The ugly numbers are 2, 3, 4, 6, 8, 9, 10, 12... The 4^th is 6."
+    },
+    {
+      "t": "text",
+      "v": "Example 3:"
+    },
+    {
+      "t": "code",
+      "v": "Input: n = 5, a = 2, b = 11, c = 13\nOutput: 10\nExplanation: The ugly numbers are 2, 4, 6, 8, 10, 11, 12, 13... The 5^th is 10."
     },
     {
       "t": "text",
@@ -48,59 +53,15 @@
     },
     {
       "t": "text",
-      "v": "• 1 <= n <= 10^4"
+      "v": "• 1 <= n, a, b, c <= 10^9"
     },
     {
       "t": "text",
-      "v": "• 0 <= discount <= 100"
+      "v": "• 1 <= a * b * c <= 10^18"
     },
     {
       "t": "text",
-      "v": "• 1 <= products.length <= 200"
-    },
-    {
-      "t": "text",
-      "v": "• prices.length == products.length"
-    },
-    {
-      "t": "text",
-      "v": "• 1 <= products[i] <= 200"
-    },
-    {
-      "t": "text",
-      "v": "• 1 <= prices[i] <= 1000"
-    },
-    {
-      "t": "text",
-      "v": "• The elements in products are unique."
-    },
-    {
-      "t": "text",
-      "v": "• 1 <= product.length <= products.length"
-    },
-    {
-      "t": "text",
-      "v": "• amount.length == product.length"
-    },
-    {
-      "t": "text",
-      "v": "• product[j] exists in products."
-    },
-    {
-      "t": "text",
-      "v": "• 1 <= amount[j] <= 1000"
-    },
-    {
-      "t": "text",
-      "v": "• The elements of product are unique."
-    },
-    {
-      "t": "text",
-      "v": "• At most 1000 calls will be made to getBill."
-    },
-    {
-      "t": "text",
-      "v": "• Answers within 10^-5 of the actual value will be accepted."
+      "v": "• It is guaranteed that the result will be in range [1, 2 * 10^9]."
     }
   ]
 }
