@@ -1,27 +1,30 @@
 {
-  "date": "2026-12-01",
-  "id": "1201",
-  "title": "Ugly Number III",
+  "date": "2026-12-02",
+  "id": "1202",
+  "title": "Smallest String With Swaps",
   "difficulty": "Medium",
-  "link": "https://leetcode.com/problems/ugly-number-iii/",
+  "link": "https://leetcode.com/problems/smallest-string-with-swaps/",
   "topics": [
-    "Math",
-    "Binary Search",
-    "Combinatorics",
-    "Number Theory",
-    "Least Common Multiple",
-    "Euclidean Algorithm",
-    "Greatest Common Divisor",
-    "Inclusion-Exclusion Principle"
+    "Array",
+    "Hash Table",
+    "String",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Union-Find",
+    "Sorting"
   ],
   "blocks": [
     {
       "t": "text",
-      "v": "An ugly number is a positive integer that is divisible by a, b, or c."
+      "v": "You are given a string s, and an array of pairs of indices in the string pairs where pairs[i] = [a, b] indicates 2 indices(0-indexed) of the string."
     },
     {
       "t": "text",
-      "v": "Given four integers n, a, b, and c, return the n^th ugly number."
+      "v": "You can swap the characters at any pair of indices in the given pairs any number of times."
+    },
+    {
+      "t": "text",
+      "v": "Return the lexicographically smallest string that s can be changed to after using the swaps."
     },
     {
       "t": "text",
@@ -29,7 +32,7 @@
     },
     {
       "t": "code",
-      "v": "Input: n = 3, a = 2, b = 3, c = 5\nOutput: 4\nExplanation: The ugly numbers are 2, 3, 4, 5, 6, 8, 9, 10... The 3^rd is 4."
+      "v": "Input: s = \"dcab\", pairs = [[0,3],[1,2]]\nOutput: \"bacd\"\nExplaination: \nSwap s[0] and s[3], s = \"bcad\"\nSwap s[1] and s[2], s = \"bacd\""
     },
     {
       "t": "text",
@@ -37,7 +40,7 @@
     },
     {
       "t": "code",
-      "v": "Input: n = 4, a = 2, b = 3, c = 4\nOutput: 6\nExplanation: The ugly numbers are 2, 3, 4, 6, 8, 9, 10, 12... The 4^th is 6."
+      "v": "Input: s = \"dcab\", pairs = [[0,3],[1,2],[0,2]]\nOutput: \"abcd\"\nExplaination: \nSwap s[0] and s[3], s = \"bcad\"\nSwap s[0] and s[2], s = \"acbd\"\nSwap s[1] and s[2], s = \"abcd\""
     },
     {
       "t": "text",
@@ -45,7 +48,7 @@
     },
     {
       "t": "code",
-      "v": "Input: n = 5, a = 2, b = 11, c = 13\nOutput: 10\nExplanation: The ugly numbers are 2, 4, 6, 8, 10, 11, 12, 13... The 5^th is 10."
+      "v": "Input: s = \"cba\", pairs = [[0,1],[1,2]]\nOutput: \"abc\"\nExplaination: \nSwap s[0] and s[1], s = \"bca\"\nSwap s[1] and s[2], s = \"bac\"\nSwap s[0] and s[1], s = \"abc\""
     },
     {
       "t": "text",
@@ -53,15 +56,19 @@
     },
     {
       "t": "text",
-      "v": "• 1 <= n, a, b, c <= 10^9"
+      "v": "• 1 <= s.length <= 10^5"
     },
     {
       "t": "text",
-      "v": "• 1 <= a * b * c <= 10^18"
+      "v": "• 0 <= pairs.length <= 10^5"
     },
     {
       "t": "text",
-      "v": "• It is guaranteed that the result will be in range [1, 2 * 10^9]."
+      "v": "• 0 <= pairs[i][0], pairs[i][1] < s.length"
+    },
+    {
+      "t": "text",
+      "v": "• s only contains lower case English letters."
     }
   ]
 }
