@@ -1,54 +1,97 @@
 {
-  "date": "2026-12-02",
-  "id": "1202",
-  "title": "Smallest String With Swaps",
-  "difficulty": "Medium",
-  "link": "https://leetcode.com/problems/smallest-string-with-swaps/",
+  "date": "2026-12-04",
+  "id": "3884",
+  "title": "First Matching Character From Both Ends",
+  "difficulty": "Easy",
+  "link": "https://leetcode.com/problems/first-matching-character-from-both-ends/",
   "topics": [
-    "Array",
-    "Hash Table",
-    "String",
-    "Depth-First Search",
-    "Breadth-First Search",
-    "Union-Find",
-    "Sorting"
+    "Two Pointers",
+    "String"
   ],
   "blocks": [
     {
       "t": "text",
-      "v": "You are given a string s, and an array of pairs of indices in the string pairs where pairs[i] = [a, b] indicates 2 indices(0-indexed) of the string."
+      "v": "You are given a string s of length n consisting of lowercase English letters."
     },
     {
       "t": "text",
-      "v": "You can swap the characters at any pair of indices in the given pairs any number of times."
+      "v": "Return the smallest index i such that s[i] == s[n - i - 1]."
     },
     {
       "t": "text",
-      "v": "Return the lexicographically smallest string that s can be changed to after using the swaps."
+      "v": "If no such index exists, return -1."
     },
     {
       "t": "text",
       "v": "Example 1:"
     },
     {
-      "t": "code",
-      "v": "Input: s = \"dcab\", pairs = [[0,3],[1,2]]\nOutput: \"bacd\"\nExplaination: \nSwap s[0] and s[3], s = \"bcad\"\nSwap s[1] and s[2], s = \"bacd\""
+      "t": "text",
+      "v": "Input: s = \"abcacbd\""
+    },
+    {
+      "t": "text",
+      "v": "Output: 1"
+    },
+    {
+      "t": "text",
+      "v": "Explanation:"
+    },
+    {
+      "t": "text",
+      "v": "At index i = 1, s[1] and s[5] are both 'b'."
+    },
+    {
+      "t": "text",
+      "v": "No smaller index satisfies the condition, so the answer is 1."
     },
     {
       "t": "text",
       "v": "Example 2:"
     },
     {
-      "t": "code",
-      "v": "Input: s = \"dcab\", pairs = [[0,3],[1,2],[0,2]]\nOutput: \"abcd\"\nExplaination: \nSwap s[0] and s[3], s = \"bcad\"\nSwap s[0] and s[2], s = \"acbd\"\nSwap s[1] and s[2], s = \"abcd\""
+      "t": "text",
+      "v": "Input: s = \"abc\""
+    },
+    {
+      "t": "text",
+      "v": "Output: 1"
+    },
+    {
+      "t": "text",
+      "v": "Explanation:"
+    },
+    {
+      "t": "text",
+      "v": "​​​​​​​At index i = 1, the two compared positions coincide, so both characters are 'b'."
+    },
+    {
+      "t": "text",
+      "v": "No smaller index satisfies the condition, so the answer is 1."
     },
     {
       "t": "text",
       "v": "Example 3:"
     },
     {
-      "t": "code",
-      "v": "Input: s = \"cba\", pairs = [[0,1],[1,2]]\nOutput: \"abc\"\nExplaination: \nSwap s[0] and s[1], s = \"bca\"\nSwap s[1] and s[2], s = \"bac\"\nSwap s[0] and s[1], s = \"abc\""
+      "t": "text",
+      "v": "Input: s = \"abcdab\""
+    },
+    {
+      "t": "text",
+      "v": "Output: -1"
+    },
+    {
+      "t": "text",
+      "v": "Explanation:"
+    },
+    {
+      "t": "text",
+      "v": "​​​​​​​For every index i, the characters at positions i and n - i - 1 are different."
+    },
+    {
+      "t": "text",
+      "v": "Therefore, no valid index exists, so the answer is -1."
     },
     {
       "t": "text",
@@ -56,19 +99,11 @@
     },
     {
       "t": "text",
-      "v": "• 1 <= s.length <= 10^5"
+      "v": "• 1 <= n == s.length <= 100"
     },
     {
       "t": "text",
-      "v": "• 0 <= pairs.length <= 10^5"
-    },
-    {
-      "t": "text",
-      "v": "• 0 <= pairs[i][0], pairs[i][1] < s.length"
-    },
-    {
-      "t": "text",
-      "v": "• s only contains lower case English letters."
+      "v": "• s consists of lowercase English letters."
     }
   ]
 }
