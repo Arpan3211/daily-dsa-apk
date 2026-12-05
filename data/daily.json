@@ -1,25 +1,38 @@
 {
-  "date": "2026-12-04",
-  "id": "3884",
-  "title": "First Matching Character From Both Ends",
-  "difficulty": "Easy",
-  "link": "https://leetcode.com/problems/first-matching-character-from-both-ends/",
+  "date": "2026-12-05",
+  "id": "3561",
+  "title": "Resulting String After Adjacent Removals",
+  "difficulty": "Medium",
+  "link": "https://leetcode.com/problems/resulting-string-after-adjacent-removals/",
   "topics": [
-    "Two Pointers",
-    "String"
+    "String",
+    "Stack",
+    "Simulation"
   ],
   "blocks": [
     {
       "t": "text",
-      "v": "You are given a string s of length n consisting of lowercase English letters."
+      "v": "You are given a string s consisting of lowercase English letters."
     },
     {
       "t": "text",
-      "v": "Return the smallest index i such that s[i] == s[n - i - 1]."
+      "v": "You must repeatedly perform the following operation while the string s has at least two consecutive characters:"
     },
     {
       "t": "text",
-      "v": "If no such index exists, return -1."
+      "v": "• Remove the leftmost pair of adjacent characters in the string that are consecutive in the alphabet, in either order (e.g., 'a' and 'b', or 'b' and 'a')."
+    },
+    {
+      "t": "text",
+      "v": "• Shift the remaining characters to the left to fill the gap."
+    },
+    {
+      "t": "text",
+      "v": "Return the resulting string after no more operations can be performed."
+    },
+    {
+      "t": "text",
+      "v": "Note: Consider the alphabet as circular, thus 'a' and 'z' are consecutive."
     },
     {
       "t": "text",
@@ -27,11 +40,11 @@
     },
     {
       "t": "text",
-      "v": "Input: s = \"abcacbd\""
+      "v": "Input: s = \"abc\""
     },
     {
       "t": "text",
-      "v": "Output: 1"
+      "v": "Output: \"c\""
     },
     {
       "t": "text",
@@ -39,11 +52,11 @@
     },
     {
       "t": "text",
-      "v": "At index i = 1, s[1] and s[5] are both 'b'."
+      "v": "• Remove \"ab\" from the string, leaving \"c\" as the remaining string."
     },
     {
       "t": "text",
-      "v": "No smaller index satisfies the condition, so the answer is 1."
+      "v": "• No further operations are possible. Thus, the resulting string after all possible removals is \"c\"."
     },
     {
       "t": "text",
@@ -51,11 +64,11 @@
     },
     {
       "t": "text",
-      "v": "Input: s = \"abc\""
+      "v": "Input: s = \"adcb\""
     },
     {
       "t": "text",
-      "v": "Output: 1"
+      "v": "Output: \"\""
     },
     {
       "t": "text",
@@ -63,11 +76,15 @@
     },
     {
       "t": "text",
-      "v": "​​​​​​​At index i = 1, the two compared positions coincide, so both characters are 'b'."
+      "v": "• Remove \"dc\" from the string, leaving \"ab\" as the remaining string."
     },
     {
       "t": "text",
-      "v": "No smaller index satisfies the condition, so the answer is 1."
+      "v": "• Remove \"ab\" from the string, leaving \"\" as the remaining string."
+    },
+    {
+      "t": "text",
+      "v": "• No further operations are possible. Thus, the resulting string after all possible removals is \"\"."
     },
     {
       "t": "text",
@@ -75,11 +92,11 @@
     },
     {
       "t": "text",
-      "v": "Input: s = \"abcdab\""
+      "v": "Input: s = \"zadb\""
     },
     {
       "t": "text",
-      "v": "Output: -1"
+      "v": "Output: \"db\""
     },
     {
       "t": "text",
@@ -87,11 +104,11 @@
     },
     {
       "t": "text",
-      "v": "​​​​​​​For every index i, the characters at positions i and n - i - 1 are different."
+      "v": "• Remove \"za\" from the string, leaving \"db\" as the remaining string."
     },
     {
       "t": "text",
-      "v": "Therefore, no valid index exists, so the answer is -1."
+      "v": "• No further operations are possible. Thus, the resulting string after all possible removals is \"db\"."
     },
     {
       "t": "text",
@@ -99,11 +116,11 @@
     },
     {
       "t": "text",
-      "v": "• 1 <= n == s.length <= 100"
+      "v": "• 1 <= s.length <= 10^5"
     },
     {
       "t": "text",
-      "v": "• s consists of lowercase English letters."
+      "v": "• s consists only of lowercase English letters."
     }
   ]
 }
