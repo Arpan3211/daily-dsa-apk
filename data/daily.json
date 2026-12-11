@@ -1,50 +1,73 @@
 {
-  "date": "2026-12-10",
-  "id": "2295",
-  "title": "Replace Elements in an Array",
+  "date": "2026-12-11",
+  "id": "3983",
+  "title": "Subsequence After One Replacement",
   "difficulty": "Medium",
-  "link": "https://leetcode.com/problems/replace-elements-in-an-array/",
+  "link": "https://leetcode.com/problems/subsequence-after-one-replacement/",
   "topics": [
-    "Array",
-    "Hash Table",
-    "Simulation"
+    "Two Pointers",
+    "String"
   ],
   "blocks": [
     {
       "t": "text",
-      "v": "You are given a 0-indexed array nums that consists of n distinct positive integers. Apply m operations to this array, where in the i^th operation you replace the number operations[i][0] with operations[i][1]."
+      "v": "You are given two strings s and t consisting of lowercase English letters."
     },
     {
       "t": "text",
-      "v": "It is guaranteed that in the i^th operation:"
+      "v": "You may choose at most one index in s and replace the character at that index with any lowercase English letter."
     },
     {
       "t": "text",
-      "v": "• operations[i][0] exists in nums."
-    },
-    {
-      "t": "text",
-      "v": "• operations[i][1] does not exist in nums."
-    },
-    {
-      "t": "text",
-      "v": "Return the array obtained after applying all the operations."
+      "v": "Return true if it is possible to make s a subsequence of t; otherwise, return false."
     },
     {
       "t": "text",
       "v": "Example 1:"
     },
     {
-      "t": "code",
-      "v": "Input: nums = [1,2,4,6], operations = [[1,3],[4,7],[6,1]]\nOutput: [3,2,7,1]\nExplanation: We perform the following operations on nums:\n- Replace the number 1 with 3. nums becomes [3,2,4,6].\n- Replace the number 4 with 7. nums becomes [3,2,7,6].\n- Replace the number 6 with 1. nums becomes [3,2,7,1].\nWe return the final array [3,2,7,1]."
+      "t": "text",
+      "v": "Input: s = \"cat\", t = \"chat\""
+    },
+    {
+      "t": "text",
+      "v": "Output: true"
+    },
+    {
+      "t": "text",
+      "v": "Explanation:"
+    },
+    {
+      "t": "text",
+      "v": "• Replace s[1] from 'a' to 'h'. The resulting string is \"cht\"."
+    },
+    {
+      "t": "text",
+      "v": "• \"cht\" is a subsequence of \"chat\" because we can match 'c', 'h', and 't' in order."
     },
     {
       "t": "text",
       "v": "Example 2:"
     },
     {
-      "t": "code",
-      "v": "Input: nums = [1,2], operations = [[1,3],[2,1],[3,2]]\nOutput: [2,1]\nExplanation: We perform the following operations to nums:\n- Replace the number 1 with 3. nums becomes [3,2].\n- Replace the number 2 with 1. nums becomes [3,1].\n- Replace the number 3 with 2. nums becomes [2,1].\nWe return the array [2,1]."
+      "t": "text",
+      "v": "Input: s = \"plane\", t = \"apple\""
+    },
+    {
+      "t": "text",
+      "v": "Output: false"
+    },
+    {
+      "t": "text",
+      "v": "Explanation:"
+    },
+    {
+      "t": "text",
+      "v": "• The characters 'p', 'l', and 'e' can be matched in t, but the remaining characters cannot be matched while preserving the required order."
+    },
+    {
+      "t": "text",
+      "v": "• Even after replacing any one character in s, it is impossible to make s a subsequence of t."
     },
     {
       "t": "text",
@@ -52,35 +75,11 @@
     },
     {
       "t": "text",
-      "v": "• n == nums.length"
+      "v": "• 1 <= s.length, t.length <= 10^5"
     },
     {
       "t": "text",
-      "v": "• m == operations.length"
-    },
-    {
-      "t": "text",
-      "v": "• 1 <= n, m <= 10^5"
-    },
-    {
-      "t": "text",
-      "v": "• All the values of nums are distinct."
-    },
-    {
-      "t": "text",
-      "v": "• operations[i].length == 2"
-    },
-    {
-      "t": "text",
-      "v": "• 1 <= nums[i], operations[i][0], operations[i][1] <= 10^6"
-    },
-    {
-      "t": "text",
-      "v": "• operations[i][0] will exist in nums when applying the i^th operation."
-    },
-    {
-      "t": "text",
-      "v": "• operations[i][1] will not exist in nums when applying the i^th operation."
+      "v": "• s and t consist only of lowercase English letters."
     }
   ]
 }
