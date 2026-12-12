@@ -1,25 +1,31 @@
 {
-  "date": "2026-12-11",
-  "id": "3983",
-  "title": "Subsequence After One Replacement",
+  "date": "2026-12-12",
+  "id": "3732",
+  "title": "Maximum Product of Three Elements After One Replacement",
   "difficulty": "Medium",
-  "link": "https://leetcode.com/problems/subsequence-after-one-replacement/",
+  "link": "https://leetcode.com/problems/maximum-product-of-three-elements-after-one-replacement/",
   "topics": [
-    "Two Pointers",
-    "String"
+    "Array",
+    "Math",
+    "Greedy",
+    "Sorting"
   ],
   "blocks": [
     {
       "t": "text",
-      "v": "You are given two strings s and t consisting of lowercase English letters."
+      "v": "You are given an integer array nums."
     },
     {
       "t": "text",
-      "v": "You may choose at most one index in s and replace the character at that index with any lowercase English letter."
+      "v": "You must replace exactly one element in the array with any integer value in the range [-10^5, 10^5] (inclusive)."
     },
     {
       "t": "text",
-      "v": "Return true if it is possible to make s a subsequence of t; otherwise, return false."
+      "v": "After performing this single replacement, determine the maximum possible product of any three elements at distinct indices from the modified array."
+    },
+    {
+      "t": "text",
+      "v": "Return an integer denoting the maximum product achievable."
     },
     {
       "t": "text",
@@ -27,11 +33,11 @@
     },
     {
       "t": "text",
-      "v": "Input: s = \"cat\", t = \"chat\""
+      "v": "Input: nums = [-5,7,0]"
     },
     {
       "t": "text",
-      "v": "Output: true"
+      "v": "Output: 3500000"
     },
     {
       "t": "text",
@@ -39,11 +45,7 @@
     },
     {
       "t": "text",
-      "v": "• Replace s[1] from 'a' to 'h'. The resulting string is \"cht\"."
-    },
-    {
-      "t": "text",
-      "v": "• \"cht\" is a subsequence of \"chat\" because we can match 'c', 'h', and 't' in order."
+      "v": "Replacing 0 with -10^5 gives the array [-5, 7, -10^5], which has a product (-5) * 7 * (-10^5) = 3500000. The maximum product is 3500000."
     },
     {
       "t": "text",
@@ -51,11 +53,11 @@
     },
     {
       "t": "text",
-      "v": "Input: s = \"plane\", t = \"apple\""
+      "v": "Input: nums = [-4,-2,-1,-3]"
     },
     {
       "t": "text",
-      "v": "Output: false"
+      "v": "Output: 1200000"
     },
     {
       "t": "text",
@@ -63,11 +65,39 @@
     },
     {
       "t": "text",
-      "v": "• The characters 'p', 'l', and 'e' can be matched in t, but the remaining characters cannot be matched while preserving the required order."
+      "v": "Two ways to achieve the maximum product include:"
     },
     {
       "t": "text",
-      "v": "• Even after replacing any one character in s, it is impossible to make s a subsequence of t."
+      "v": "• [-4, -2, -3] → replace -2 with 10^5 → product = (-4) * 10^5 * (-3) = 1200000."
+    },
+    {
+      "t": "text",
+      "v": "• [-4, -1, -3] → replace -1 with 10^5 → product = (-4) * 10^5 * (-3) = 1200000."
+    },
+    {
+      "t": "text",
+      "v": "The maximum product is 1200000."
+    },
+    {
+      "t": "text",
+      "v": "Example 3:"
+    },
+    {
+      "t": "text",
+      "v": "Input: nums = [0,10,0]"
+    },
+    {
+      "t": "text",
+      "v": "Output: 0"
+    },
+    {
+      "t": "text",
+      "v": "Explanation:"
+    },
+    {
+      "t": "text",
+      "v": "There is no way to replace an element with another integer and not have a 0 in the array. Hence, the product of all three elements will always be 0, and the maximum product is 0."
     },
     {
       "t": "text",
@@ -75,11 +105,11 @@
     },
     {
       "t": "text",
-      "v": "• 1 <= s.length, t.length <= 10^5"
+      "v": "• 3 <= nums.length <= 10^5"
     },
     {
       "t": "text",
-      "v": "• s and t consist only of lowercase English letters."
+      "v": "• -10^5 <= nums[i] <= 10^5"
     }
   ]
 }
