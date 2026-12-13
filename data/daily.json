@@ -1,103 +1,52 @@
 {
-  "date": "2026-12-12",
-  "id": "3732",
-  "title": "Maximum Product of Three Elements After One Replacement",
-  "difficulty": "Medium",
-  "link": "https://leetcode.com/problems/maximum-product-of-three-elements-after-one-replacement/",
+  "date": "2026-12-13",
+  "id": "1844",
+  "title": "Replace All Digits with Characters",
+  "difficulty": "Easy",
+  "link": "https://leetcode.com/problems/replace-all-digits-with-characters/",
   "topics": [
-    "Array",
-    "Math",
-    "Greedy",
-    "Sorting"
+    "String"
   ],
   "blocks": [
     {
       "t": "text",
-      "v": "You are given an integer array nums."
+      "v": "You are given a 0-indexed string s that has lowercase English letters in its even indices and digits in its odd indices."
     },
     {
       "t": "text",
-      "v": "You must replace exactly one element in the array with any integer value in the range [-10^5, 10^5] (inclusive)."
+      "v": "You must perform an operation shift(c, x), where c is a character and x is a digit, that returns the x^th character after c."
     },
     {
       "t": "text",
-      "v": "After performing this single replacement, determine the maximum possible product of any three elements at distinct indices from the modified array."
+      "v": "• For example, shift('a', 5) = 'f' and shift('x', 0) = 'x'."
     },
     {
       "t": "text",
-      "v": "Return an integer denoting the maximum product achievable."
+      "v": "For every odd index i, you want to replace the digit s[i] with the result of the shift(s[i-1], s[i]) operation."
+    },
+    {
+      "t": "text",
+      "v": "Return s after replacing all digits. It is guaranteed that shift(s[i-1], s[i]) will never exceed 'z'."
+    },
+    {
+      "t": "text",
+      "v": "Note that shift(c, x) is not a preloaded function, but an operation to be implemented as part of the solution."
     },
     {
       "t": "text",
       "v": "Example 1:"
     },
     {
-      "t": "text",
-      "v": "Input: nums = [-5,7,0]"
-    },
-    {
-      "t": "text",
-      "v": "Output: 3500000"
-    },
-    {
-      "t": "text",
-      "v": "Explanation:"
-    },
-    {
-      "t": "text",
-      "v": "Replacing 0 with -10^5 gives the array [-5, 7, -10^5], which has a product (-5) * 7 * (-10^5) = 3500000. The maximum product is 3500000."
+      "t": "code",
+      "v": "Input: s = \"a1c1e1\"\nOutput: \"abcdef\"\nExplanation: The digits are replaced as follows:\n- s[1] -> shift('a',1) = 'b'\n- s[3] -> shift('c',1) = 'd'\n- s[5] -> shift('e',1) = 'f'"
     },
     {
       "t": "text",
       "v": "Example 2:"
     },
     {
-      "t": "text",
-      "v": "Input: nums = [-4,-2,-1,-3]"
-    },
-    {
-      "t": "text",
-      "v": "Output: 1200000"
-    },
-    {
-      "t": "text",
-      "v": "Explanation:"
-    },
-    {
-      "t": "text",
-      "v": "Two ways to achieve the maximum product include:"
-    },
-    {
-      "t": "text",
-      "v": "• [-4, -2, -3] → replace -2 with 10^5 → product = (-4) * 10^5 * (-3) = 1200000."
-    },
-    {
-      "t": "text",
-      "v": "• [-4, -1, -3] → replace -1 with 10^5 → product = (-4) * 10^5 * (-3) = 1200000."
-    },
-    {
-      "t": "text",
-      "v": "The maximum product is 1200000."
-    },
-    {
-      "t": "text",
-      "v": "Example 3:"
-    },
-    {
-      "t": "text",
-      "v": "Input: nums = [0,10,0]"
-    },
-    {
-      "t": "text",
-      "v": "Output: 0"
-    },
-    {
-      "t": "text",
-      "v": "Explanation:"
-    },
-    {
-      "t": "text",
-      "v": "There is no way to replace an element with another integer and not have a 0 in the array. Hence, the product of all three elements will always be 0, and the maximum product is 0."
+      "t": "code",
+      "v": "Input: s = \"a1b2c3d4e\"\nOutput: \"abbdcfdhe\"\nExplanation: The digits are replaced as follows:\n- s[1] -> shift('a',1) = 'b'\n- s[3] -> shift('b',2) = 'd'\n- s[5] -> shift('c',3) = 'f'\n- s[7] -> shift('d',4) = 'h'"
     },
     {
       "t": "text",
@@ -105,11 +54,15 @@
     },
     {
       "t": "text",
-      "v": "• 3 <= nums.length <= 10^5"
+      "v": "• 1 <= s.length <= 100"
     },
     {
       "t": "text",
-      "v": "• -10^5 <= nums[i] <= 10^5"
+      "v": "• s consists only of lowercase English letters and digits."
+    },
+    {
+      "t": "text",
+      "v": "• shift(s[i-1], s[i]) <= 'z' for all odd indices i."
     }
   ]
 }
