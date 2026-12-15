@@ -1,50 +1,31 @@
 {
-  "date": "2026-12-14",
-  "id": "2088",
-  "title": "Count Fertile Pyramids in a Land",
-  "difficulty": "Hard",
-  "link": "https://leetcode.com/problems/count-fertile-pyramids-in-a-land/",
+  "date": "2026-12-15",
+  "id": "1992",
+  "title": "Find All Groups of Farmland",
+  "difficulty": "Medium",
+  "link": "https://leetcode.com/problems/find-all-groups-of-farmland/",
   "topics": [
     "Array",
-    "Dynamic Programming",
+    "Depth-First Search",
+    "Breadth-First Search",
     "Matrix"
   ],
   "blocks": [
     {
       "t": "text",
-      "v": "A farmer has a rectangular grid of land with m rows and n columns that can be divided into unit cells. Each cell is either fertile (represented by a 1) or barren (represented by a 0). All cells outside the grid are considered barren."
+      "v": "You are given a 0-indexed m x n binary matrix land where a 0 represents a hectare of forested land and a 1 represents a hectare of farmland."
     },
     {
       "t": "text",
-      "v": "A pyramidal plot of land can be defined as a set of cells with the following criteria:"
+      "v": "To keep the land organized, there are designated rectangular areas of hectares that consist entirely of farmland. These rectangular areas are called groups. No two groups are adjacent, meaning farmland in one group is not four-directionally adjacent to another farmland in a different group."
     },
     {
       "t": "text",
-      "v": "• The number of cells in the set has to be greater than 1 and all cells must be fertile."
+      "v": "land can be represented by a coordinate system where the top left corner of land is (0, 0) and the bottom right corner of land is (m-1, n-1). Find the coordinates of the top left and bottom right corner of each group of farmland. A group of farmland with a top left corner at (r1, c1) and a bottom right corner at (r2, c2) is represented by the 4-length array [r1, c1, r2, c2]."
     },
     {
       "t": "text",
-      "v": "• The apex of a pyramid is the topmost cell of the pyramid. The height of a pyramid is the number of rows it covers. Let (r, c) be the apex of the pyramid, and its height be h. Then, the plot comprises of cells (i, j) where r <= i <= r + h - 1 and c - (i - r) <= j <= c + (i - r)."
-    },
-    {
-      "t": "text",
-      "v": "An inverse pyramidal plot of land can be defined as a set of cells with similar criteria:"
-    },
-    {
-      "t": "text",
-      "v": "• The number of cells in the set has to be greater than 1 and all cells must be fertile."
-    },
-    {
-      "t": "text",
-      "v": "• The apex of an inverse pyramid is the bottommost cell of the inverse pyramid. The height of an inverse pyramid is the number of rows it covers. Let (r, c) be the apex of the pyramid, and its height be h. Then, the plot comprises of cells (i, j) where r - h + 1 <= i <= r and c - (r - i) <= j <= c + (r - i)."
-    },
-    {
-      "t": "text",
-      "v": "Some examples of valid and invalid pyramidal (and inverse pyramidal) plots are shown below. Black cells indicate fertile cells."
-    },
-    {
-      "t": "text",
-      "v": "Given a 0-indexed m x n binary matrix grid representing the farmland, return the total number of pyramidal and inverse pyramidal plots that can be found in grid."
+      "v": "Return a 2D array containing the 4-length arrays described above for each group of farmland in land. If there are no groups of farmland, return an empty array. You may return the answer in any order."
     },
     {
       "t": "text",
@@ -52,7 +33,7 @@
     },
     {
       "t": "code",
-      "v": "Input: grid = [[0,1,1,0],[1,1,1,1]]\nOutput: 2\nExplanation: The 2 possible pyramidal plots are shown in blue and red respectively.\nThere are no inverse pyramidal plots in this grid. \nHence total number of pyramidal and inverse pyramidal plots is 2 + 0 = 2."
+      "v": "Input: land = [[1,0,0],[0,1,1],[0,1,1]]\nOutput: [[0,0,0,0],[1,1,2,2]]\nExplanation:\nThe first group has a top left corner at land[0][0] and a bottom right corner at land[0][0].\nThe second group has a top left corner at land[1][1] and a bottom right corner at land[2][2]."
     },
     {
       "t": "text",
@@ -60,7 +41,7 @@
     },
     {
       "t": "code",
-      "v": "Input: grid = [[1,1,1],[1,1,1]]\nOutput: 2\nExplanation: The pyramidal plot is shown in blue, and the inverse pyramidal plot is shown in red. \nHence the total number of plots is 1 + 1 = 2."
+      "v": "Input: land = [[1,1],[1,1]]\nOutput: [[0,0,1,1]]\nExplanation:\nThe first group has a top left corner at land[0][0] and a bottom right corner at land[1][1]."
     },
     {
       "t": "text",
@@ -68,7 +49,7 @@
     },
     {
       "t": "code",
-      "v": "Input: grid = [[1,1,1,1,0],[1,1,1,1,1],[1,1,1,1,1],[0,1,0,0,1]]\nOutput: 13\nExplanation: There are 7 pyramidal plots, 3 of which are shown in the 2nd and 3rd figures.\nThere are 6 inverse pyramidal plots, 2 of which are shown in the last figure.\nThe total number of plots is 7 + 6 = 13."
+      "v": "Input: land = [[0]]\nOutput: []\nExplanation:\nThere are no groups of farmland."
     },
     {
       "t": "text",
@@ -76,23 +57,23 @@
     },
     {
       "t": "text",
-      "v": "• m == grid.length"
+      "v": "• m == land.length"
     },
     {
       "t": "text",
-      "v": "• n == grid[i].length"
+      "v": "• n == land[i].length"
     },
     {
       "t": "text",
-      "v": "• 1 <= m, n <= 1000"
+      "v": "• 1 <= m, n <= 300"
     },
     {
       "t": "text",
-      "v": "• 1 <= m * n <= 10^5"
+      "v": "• land consists of only 0's and 1's."
     },
     {
       "t": "text",
-      "v": "• grid[i][j] is either 0 or 1."
+      "v": "• Groups of farmland are rectangular in shape."
     }
   ]
 }
