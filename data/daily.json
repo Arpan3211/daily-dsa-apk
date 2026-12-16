@@ -1,55 +1,73 @@
 {
-  "date": "2026-12-15",
-  "id": "1992",
-  "title": "Find All Groups of Farmland",
+  "date": "2026-12-16",
+  "id": "3738",
+  "title": "Longest Non-Decreasing Subarray After Replacing at Most One Element",
   "difficulty": "Medium",
-  "link": "https://leetcode.com/problems/find-all-groups-of-farmland/",
+  "link": "https://leetcode.com/problems/longest-non-decreasing-subarray-after-replacing-at-most-one-element/",
   "topics": [
     "Array",
-    "Depth-First Search",
-    "Breadth-First Search",
-    "Matrix"
+    "Dynamic Programming"
   ],
   "blocks": [
     {
       "t": "text",
-      "v": "You are given a 0-indexed m x n binary matrix land where a 0 represents a hectare of forested land and a 1 represents a hectare of farmland."
+      "v": "You are given an integer array nums."
     },
     {
       "t": "text",
-      "v": "To keep the land organized, there are designated rectangular areas of hectares that consist entirely of farmland. These rectangular areas are called groups. No two groups are adjacent, meaning farmland in one group is not four-directionally adjacent to another farmland in a different group."
+      "v": "You are allowed to replace at most one element in the array with any other integer value of your choice."
     },
     {
       "t": "text",
-      "v": "land can be represented by a coordinate system where the top left corner of land is (0, 0) and the bottom right corner of land is (m-1, n-1). Find the coordinates of the top left and bottom right corner of each group of farmland. A group of farmland with a top left corner at (r1, c1) and a bottom right corner at (r2, c2) is represented by the 4-length array [r1, c1, r2, c2]."
+      "v": "Return the length of the longest non-decreasing subarray that can be obtained after performing at most one replacement."
     },
     {
       "t": "text",
-      "v": "Return a 2D array containing the 4-length arrays described above for each group of farmland in land. If there are no groups of farmland, return an empty array. You may return the answer in any order."
+      "v": "An array is said to be non-decreasing if each element is greater than or equal to its previous one (if it exists)."
     },
     {
       "t": "text",
       "v": "Example 1:"
     },
     {
-      "t": "code",
-      "v": "Input: land = [[1,0,0],[0,1,1],[0,1,1]]\nOutput: [[0,0,0,0],[1,1,2,2]]\nExplanation:\nThe first group has a top left corner at land[0][0] and a bottom right corner at land[0][0].\nThe second group has a top left corner at land[1][1] and a bottom right corner at land[2][2]."
+      "t": "text",
+      "v": "Input: nums = [1,2,3,1,2]"
+    },
+    {
+      "t": "text",
+      "v": "Output: 4"
+    },
+    {
+      "t": "text",
+      "v": "Explanation:"
+    },
+    {
+      "t": "text",
+      "v": "Replacing nums[3] = 1 with 3 gives the array [1, 2, 3, 3, 2]."
+    },
+    {
+      "t": "text",
+      "v": "The longest non-decreasing subarray is [1, 2, 3, 3], which has a length of 4."
     },
     {
       "t": "text",
       "v": "Example 2:"
     },
     {
-      "t": "code",
-      "v": "Input: land = [[1,1],[1,1]]\nOutput: [[0,0,1,1]]\nExplanation:\nThe first group has a top left corner at land[0][0] and a bottom right corner at land[1][1]."
+      "t": "text",
+      "v": "Input: nums = [2,2,2,2,2]"
     },
     {
       "t": "text",
-      "v": "Example 3:"
+      "v": "Output: 5"
     },
     {
-      "t": "code",
-      "v": "Input: land = [[0]]\nOutput: []\nExplanation:\nThere are no groups of farmland."
+      "t": "text",
+      "v": "Explanation:"
+    },
+    {
+      "t": "text",
+      "v": "All elements in nums are equal, so it is already non-decreasing and the entire nums forms a subarray of length 5."
     },
     {
       "t": "text",
@@ -57,23 +75,11 @@
     },
     {
       "t": "text",
-      "v": "• m == land.length"
+      "v": "• 1 <= nums.length <= 10^5"
     },
     {
       "t": "text",
-      "v": "• n == land[i].length"
-    },
-    {
-      "t": "text",
-      "v": "• 1 <= m, n <= 300"
-    },
-    {
-      "t": "text",
-      "v": "• land consists of only 0's and 1's."
-    },
-    {
-      "t": "text",
-      "v": "• Groups of farmland are rectangular in shape."
+      "v": "• -10^9 <= nums[i] <= 10^9​​​​​​​"
     }
   ]
 }
