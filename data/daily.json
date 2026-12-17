@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-16",
-  "id": "3738",
-  "title": "Longest Non-Decreasing Subarray After Replacing at Most One Element",
+  "date": "2026-12-17",
+  "id": "3872",
+  "title": "Longest Arithmetic Sequence After Changing At Most One Element",
   "difficulty": "Medium",
-  "link": "https://leetcode.com/problems/longest-non-decreasing-subarray-after-replacing-at-most-one-element/",
+  "link": "https://leetcode.com/problems/longest-arithmetic-sequence-after-changing-at-most-one-element/",
   "topics": [
     "Array",
-    "Dynamic Programming"
+    "Enumeration"
   ],
   "blocks": [
     {
@@ -15,15 +15,15 @@
     },
     {
       "t": "text",
-      "v": "You are allowed to replace at most one element in the array with any other integer value of your choice."
+      "v": "A subarray is arithmetic if the difference between consecutive elements in the subarray is constant."
     },
     {
       "t": "text",
-      "v": "Return the length of the longest non-decreasing subarray that can be obtained after performing at most one replacement."
+      "v": "You can replace at most one element in nums with any integer. Then, you select an arithmetic subarray from nums."
     },
     {
       "t": "text",
-      "v": "An array is said to be non-decreasing if each element is greater than or equal to its previous one (if it exists)."
+      "v": "Return an integer denoting the maximum length of the arithmetic subarray you can select."
     },
     {
       "t": "text",
@@ -31,31 +31,7 @@
     },
     {
       "t": "text",
-      "v": "Input: nums = [1,2,3,1,2]"
-    },
-    {
-      "t": "text",
-      "v": "Output: 4"
-    },
-    {
-      "t": "text",
-      "v": "Explanation:"
-    },
-    {
-      "t": "text",
-      "v": "Replacing nums[3] = 1 with 3 gives the array [1, 2, 3, 3, 2]."
-    },
-    {
-      "t": "text",
-      "v": "The longest non-decreasing subarray is [1, 2, 3, 3], which has a length of 4."
-    },
-    {
-      "t": "text",
-      "v": "Example 2:"
-    },
-    {
-      "t": "text",
-      "v": "Input: nums = [2,2,2,2,2]"
+      "v": "Input: nums = [9,7,5,10,1]"
     },
     {
       "t": "text",
@@ -67,7 +43,35 @@
     },
     {
       "t": "text",
-      "v": "All elements in nums are equal, so it is already non-decreasing and the entire nums forms a subarray of length 5."
+      "v": "• Replace nums[3] = 10 with 3. The array becomes [9, 7, 5, 3, 1]."
+    },
+    {
+      "t": "text",
+      "v": "• Select the subarray [9, 7, 5, 3, 1], which is arithmetic because consecutive elements have a common difference of -2."
+    },
+    {
+      "t": "text",
+      "v": "Example 2:"
+    },
+    {
+      "t": "text",
+      "v": "Input: nums = [1,2,6,7]"
+    },
+    {
+      "t": "text",
+      "v": "Output: 3"
+    },
+    {
+      "t": "text",
+      "v": "Explanation:"
+    },
+    {
+      "t": "text",
+      "v": "• Replace nums[0] = 1 with -2. The array becomes [-2, 2, 6, 7]."
+    },
+    {
+      "t": "text",
+      "v": "• Select the subarray [-2, 2, 6, 7], which is arithmetic because consecutive elements have a common difference of 4."
     },
     {
       "t": "text",
@@ -75,11 +79,11 @@
     },
     {
       "t": "text",
-      "v": "• 1 <= nums.length <= 10^5"
+      "v": "• 4 <= nums.length <= 10^5"
     },
     {
       "t": "text",
-      "v": "• -10^9 <= nums[i] <= 10^9​​​​​​​"
+      "v": "• 1 <= nums[i] <= 10^5"
     }
   ]
 }
