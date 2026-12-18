@@ -1,29 +1,35 @@
 {
-  "date": "2026-12-17",
-  "id": "3872",
-  "title": "Longest Arithmetic Sequence After Changing At Most One Element",
-  "difficulty": "Medium",
-  "link": "https://leetcode.com/problems/longest-arithmetic-sequence-after-changing-at-most-one-element/",
+  "date": "2026-12-18",
+  "id": "3500",
+  "title": "Minimum Cost to Divide Array Into Subarrays",
+  "difficulty": "Hard",
+  "link": "https://leetcode.com/problems/minimum-cost-to-divide-array-into-subarrays/",
   "topics": [
     "Array",
-    "Enumeration"
+    "Dynamic Programming",
+    "Prefix Sum",
+    "Li Chao Tree"
   ],
   "blocks": [
     {
       "t": "text",
-      "v": "You are given an integer array nums."
+      "v": "You are given two integer arrays, nums and cost, of the same size, and an integer k."
     },
     {
       "t": "text",
-      "v": "A subarray is arithmetic if the difference between consecutive elements in the subarray is constant."
+      "v": "You can divide nums into subarrays. The cost of the i^th subarray consisting of elements nums[l..r] is:"
     },
     {
       "t": "text",
-      "v": "You can replace at most one element in nums with any integer. Then, you select an arithmetic subarray from nums."
+      "v": "• (nums[0] + nums[1] + ... + nums[r] + k * i) * (cost[l] + cost[l + 1] + ... + cost[r])."
     },
     {
       "t": "text",
-      "v": "Return an integer denoting the maximum length of the arithmetic subarray you can select."
+      "v": "Note that i represents the order of the subarray: 1 for the first subarray, 2 for the second, and so on."
+    },
+    {
+      "t": "text",
+      "v": "Return the minimum total cost possible from any valid division."
     },
     {
       "t": "text",
@@ -31,11 +37,11 @@
     },
     {
       "t": "text",
-      "v": "Input: nums = [9,7,5,10,1]"
+      "v": "Input: nums = [3,1,4], cost = [4,6,6], k = 1"
     },
     {
       "t": "text",
-      "v": "Output: 5"
+      "v": "Output: 110"
     },
     {
       "t": "text",
@@ -43,11 +49,15 @@
     },
     {
       "t": "text",
-      "v": "• Replace nums[3] = 10 with 3. The array becomes [9, 7, 5, 3, 1]."
+      "v": "The minimum total cost possible can be achieved by dividing nums into subarrays [3, 1] and [4]."
     },
     {
       "t": "text",
-      "v": "• Select the subarray [9, 7, 5, 3, 1], which is arithmetic because consecutive elements have a common difference of -2."
+      "v": "• The cost of the first subarray [3,1] is (3 + 1 + 1 * 1) * (4 + 6) = 50."
+    },
+    {
+      "t": "text",
+      "v": "• The cost of the second subarray [4] is (3 + 1 + 4 + 1 * 2) * 6 = 60."
     },
     {
       "t": "text",
@@ -55,11 +65,11 @@
     },
     {
       "t": "text",
-      "v": "Input: nums = [1,2,6,7]"
+      "v": "Input: nums = [4,8,5,1,14,2,2,12,1], cost = [7,2,8,4,2,2,1,1,2], k = 7"
     },
     {
       "t": "text",
-      "v": "Output: 3"
+      "v": "Output: 985"
     },
     {
       "t": "text",
@@ -67,11 +77,19 @@
     },
     {
       "t": "text",
-      "v": "• Replace nums[0] = 1 with -2. The array becomes [-2, 2, 6, 7]."
+      "v": "The minimum total cost possible can be achieved by dividing nums into subarrays [4, 8, 5, 1], [14, 2, 2], and [12, 1]."
     },
     {
       "t": "text",
-      "v": "• Select the subarray [-2, 2, 6, 7], which is arithmetic because consecutive elements have a common difference of 4."
+      "v": "• The cost of the first subarray [4, 8, 5, 1] is (4 + 8 + 5 + 1 + 7 * 1) * (7 + 2 + 8 + 4) = 525."
+    },
+    {
+      "t": "text",
+      "v": "• The cost of the second subarray [14, 2, 2] is (4 + 8 + 5 + 1 + 14 + 2 + 2 + 7 * 2) * (2 + 2 + 1) = 250."
+    },
+    {
+      "t": "text",
+      "v": "• The cost of the third subarray [12, 1] is (4 + 8 + 5 + 1 + 14 + 2 + 2 + 12 + 1 + 7 * 3) * (1 + 2) = 210."
     },
     {
       "t": "text",
@@ -79,11 +97,19 @@
     },
     {
       "t": "text",
-      "v": "• 4 <= nums.length <= 10^5"
+      "v": "• 1 <= nums.length <= 1000"
     },
     {
       "t": "text",
-      "v": "• 1 <= nums[i] <= 10^5"
+      "v": "• cost.length == nums.length"
+    },
+    {
+      "t": "text",
+      "v": "• 1 <= nums[i], cost[i] <= 1000"
+    },
+    {
+      "t": "text",
+      "v": "• 1 <= k <= 1000"
     }
   ]
 }
