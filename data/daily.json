@@ -1,95 +1,42 @@
 {
-  "date": "2026-12-18",
-  "id": "3500",
-  "title": "Minimum Cost to Divide Array Into Subarrays",
-  "difficulty": "Hard",
-  "link": "https://leetcode.com/problems/minimum-cost-to-divide-array-into-subarrays/",
+  "date": "2026-12-19",
+  "id": "1961",
+  "title": "Check If String Is a Prefix of Array",
+  "difficulty": "Easy",
+  "link": "https://leetcode.com/problems/check-if-string-is-a-prefix-of-array/",
   "topics": [
     "Array",
-    "Dynamic Programming",
-    "Prefix Sum",
-    "Li Chao Tree"
+    "Two Pointers",
+    "String"
   ],
   "blocks": [
     {
       "t": "text",
-      "v": "You are given two integer arrays, nums and cost, of the same size, and an integer k."
+      "v": "Given a string s and an array of strings words, determine whether s is a prefix string of words."
     },
     {
       "t": "text",
-      "v": "You can divide nums into subarrays. The cost of the i^th subarray consisting of elements nums[l..r] is:"
+      "v": "A string s is a prefix string of words if s can be made by concatenating the first k strings in words for some positive k no larger than words.length."
     },
     {
       "t": "text",
-      "v": "• (nums[0] + nums[1] + ... + nums[r] + k * i) * (cost[l] + cost[l + 1] + ... + cost[r])."
-    },
-    {
-      "t": "text",
-      "v": "Note that i represents the order of the subarray: 1 for the first subarray, 2 for the second, and so on."
-    },
-    {
-      "t": "text",
-      "v": "Return the minimum total cost possible from any valid division."
+      "v": "Return true if s is a prefix string of words, or false otherwise."
     },
     {
       "t": "text",
       "v": "Example 1:"
     },
     {
-      "t": "text",
-      "v": "Input: nums = [3,1,4], cost = [4,6,6], k = 1"
-    },
-    {
-      "t": "text",
-      "v": "Output: 110"
-    },
-    {
-      "t": "text",
-      "v": "Explanation:"
-    },
-    {
-      "t": "text",
-      "v": "The minimum total cost possible can be achieved by dividing nums into subarrays [3, 1] and [4]."
-    },
-    {
-      "t": "text",
-      "v": "• The cost of the first subarray [3,1] is (3 + 1 + 1 * 1) * (4 + 6) = 50."
-    },
-    {
-      "t": "text",
-      "v": "• The cost of the second subarray [4] is (3 + 1 + 4 + 1 * 2) * 6 = 60."
+      "t": "code",
+      "v": "Input: s = \"iloveleetcode\", words = [\"i\",\"love\",\"leetcode\",\"apples\"]\nOutput: true\nExplanation:\ns can be made by concatenating \"i\", \"love\", and \"leetcode\" together."
     },
     {
       "t": "text",
       "v": "Example 2:"
     },
     {
-      "t": "text",
-      "v": "Input: nums = [4,8,5,1,14,2,2,12,1], cost = [7,2,8,4,2,2,1,1,2], k = 7"
-    },
-    {
-      "t": "text",
-      "v": "Output: 985"
-    },
-    {
-      "t": "text",
-      "v": "Explanation:"
-    },
-    {
-      "t": "text",
-      "v": "The minimum total cost possible can be achieved by dividing nums into subarrays [4, 8, 5, 1], [14, 2, 2], and [12, 1]."
-    },
-    {
-      "t": "text",
-      "v": "• The cost of the first subarray [4, 8, 5, 1] is (4 + 8 + 5 + 1 + 7 * 1) * (7 + 2 + 8 + 4) = 525."
-    },
-    {
-      "t": "text",
-      "v": "• The cost of the second subarray [14, 2, 2] is (4 + 8 + 5 + 1 + 14 + 2 + 2 + 7 * 2) * (2 + 2 + 1) = 250."
-    },
-    {
-      "t": "text",
-      "v": "• The cost of the third subarray [12, 1] is (4 + 8 + 5 + 1 + 14 + 2 + 2 + 12 + 1 + 7 * 3) * (1 + 2) = 210."
+      "t": "code",
+      "v": "Input: s = \"iloveleetcode\", words = [\"apples\",\"i\",\"love\",\"leetcode\"]\nOutput: false\nExplanation:\nIt is impossible to make s using a prefix of arr."
     },
     {
       "t": "text",
@@ -97,19 +44,19 @@
     },
     {
       "t": "text",
-      "v": "• 1 <= nums.length <= 1000"
+      "v": "• 1 <= words.length <= 100"
     },
     {
       "t": "text",
-      "v": "• cost.length == nums.length"
+      "v": "• 1 <= words[i].length <= 20"
     },
     {
       "t": "text",
-      "v": "• 1 <= nums[i], cost[i] <= 1000"
+      "v": "• 1 <= s.length <= 1000"
     },
     {
       "t": "text",
-      "v": "• 1 <= k <= 1000"
+      "v": "• words[i] and s consist of only lowercase English letters."
     }
   ]
 }
