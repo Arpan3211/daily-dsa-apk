@@ -1,77 +1,108 @@
 {
-  "date": "2026-12-21",
-  "id": "2060",
-  "title": "Check if an Original String Exists Given Two Encoded Strings",
-  "difficulty": "Hard",
-  "link": "https://leetcode.com/problems/check-if-an-original-string-exists-given-two-encoded-strings/",
+  "date": "2026-12-22",
+  "id": "3545",
+  "title": "Minimum Deletions for At Most K Distinct Characters",
+  "difficulty": "Easy",
+  "link": "https://leetcode.com/problems/minimum-deletions-for-at-most-k-distinct-characters/",
   "topics": [
+    "Hash Table",
     "String",
-    "Dynamic Programming"
+    "Greedy",
+    "Sorting",
+    "Counting"
   ],
   "blocks": [
     {
       "t": "text",
-      "v": "An original string, consisting of lowercase English letters, can be encoded by the following steps:"
+      "v": "You are given a string s consisting of lowercase English letters, and an integer k."
     },
     {
       "t": "text",
-      "v": "• Arbitrarily split it into a sequence of some number of non-empty substrings."
+      "v": "Your task is to delete some (possibly none) of the characters in the string so that the number of distinct characters in the resulting string is at most k."
     },
     {
       "t": "text",
-      "v": "• Arbitrarily choose some elements (possibly none) of the sequence, and replace each with its length (as a numeric string)."
-    },
-    {
-      "t": "text",
-      "v": "• Concatenate the sequence as the encoded string."
-    },
-    {
-      "t": "text",
-      "v": "For example, one way to encode an original string \"abcdefghijklmnop\" might be:"
-    },
-    {
-      "t": "text",
-      "v": "• Split it as a sequence: [\"ab\", \"cdefghijklmn\", \"o\", \"p\"]."
-    },
-    {
-      "t": "text",
-      "v": "• Choose the second and third elements to be replaced by their lengths, respectively. The sequence becomes [\"ab\", \"12\", \"1\", \"p\"]."
-    },
-    {
-      "t": "text",
-      "v": "• Concatenate the elements of the sequence to get the encoded string: \"ab121p\"."
-    },
-    {
-      "t": "text",
-      "v": "Given two encoded strings s1 and s2, consisting of lowercase English letters and digits 1-9 (inclusive), return true if there exists an original string that could be encoded as both s1 and s2. Otherwise, return false."
-    },
-    {
-      "t": "text",
-      "v": "Note: The test cases are generated such that the number of consecutive digits in s1 and s2 does not exceed 3."
+      "v": "Return the minimum number of deletions required to achieve this."
     },
     {
       "t": "text",
       "v": "Example 1:"
     },
     {
-      "t": "code",
-      "v": "Input: s1 = \"internationalization\", s2 = \"i18n\"\nOutput: true\nExplanation: It is possible that \"internationalization\" was the original string.\n- \"internationalization\" \n  -> Split:       [\"internationalization\"]\n  -> Do not replace any element\n  -> Concatenate:  \"internationalization\", which is s1.\n- \"internationalization\"\n  -> Split:       [\"i\", \"nternationalizatio\", \"n\"]\n  -> Replace:     [\"i\", \"18\",                 \"n\"]\n  -> Concatenate:  \"i18n\", which is s2"
+      "t": "text",
+      "v": "Input: s = \"abc\", k = 2"
+    },
+    {
+      "t": "text",
+      "v": "Output: 1"
+    },
+    {
+      "t": "text",
+      "v": "Explanation:"
+    },
+    {
+      "t": "text",
+      "v": "• s has three distinct characters: 'a', 'b' and 'c', each with a frequency of 1."
+    },
+    {
+      "t": "text",
+      "v": "• Since we can have at most k = 2 distinct characters, remove all occurrences of any one character from the string."
+    },
+    {
+      "t": "text",
+      "v": "• For example, removing all occurrences of 'c' results in at most k distinct characters. Thus, the answer is 1."
     },
     {
       "t": "text",
       "v": "Example 2:"
     },
     {
-      "t": "code",
-      "v": "Input: s1 = \"l123e\", s2 = \"44\"\nOutput: true\nExplanation: It is possible that \"leetcode\" was the original string.\n- \"leetcode\" \n  -> Split:      [\"l\", \"e\", \"et\", \"cod\", \"e\"]\n  -> Replace:    [\"l\", \"1\", \"2\",  \"3\",   \"e\"]\n  -> Concatenate: \"l123e\", which is s1.\n- \"leetcode\" \n  -> Split:      [\"leet\", \"code\"]\n  -> Replace:    [\"4\",    \"4\"]\n  -> Concatenate: \"44\", which is s2."
+      "t": "text",
+      "v": "Input: s = \"aabb\", k = 2"
+    },
+    {
+      "t": "text",
+      "v": "Output: 0"
+    },
+    {
+      "t": "text",
+      "v": "Explanation:"
+    },
+    {
+      "t": "text",
+      "v": "• s has two distinct characters ('a' and 'b') with frequencies of 2 and 2, respectively."
+    },
+    {
+      "t": "text",
+      "v": "• Since we can have at most k = 2 distinct characters, no deletions are required. Thus, the answer is 0."
     },
     {
       "t": "text",
       "v": "Example 3:"
     },
     {
-      "t": "code",
-      "v": "Input: s1 = \"a5b\", s2 = \"c5b\"\nOutput: false\nExplanation: It is impossible.\n- The original string encoded as s1 must start with the letter 'a'.\n- The original string encoded as s2 must start with the letter 'c'."
+      "t": "text",
+      "v": "Input: s = \"yyyzz\", k = 1"
+    },
+    {
+      "t": "text",
+      "v": "Output: 2"
+    },
+    {
+      "t": "text",
+      "v": "Explanation:"
+    },
+    {
+      "t": "text",
+      "v": "• s has two distinct characters ('y' and 'z') with frequencies of 3 and 2, respectively."
+    },
+    {
+      "t": "text",
+      "v": "• Since we can have at most k = 1 distinct character, remove all occurrences of any one character from the string."
+    },
+    {
+      "t": "text",
+      "v": "• Removing all 'z' results in at most k distinct characters. Thus, the answer is 2."
     },
     {
       "t": "text",
@@ -79,15 +110,15 @@
     },
     {
       "t": "text",
-      "v": "• 1 <= s1.length, s2.length <= 40"
+      "v": "• 1 <= s.length <= 16"
     },
     {
       "t": "text",
-      "v": "• s1 and s2 consist of digits 1-9 (inclusive), and lowercase English letters only."
+      "v": "• 1 <= k <= 16"
     },
     {
       "t": "text",
-      "v": "• The number of consecutive digits in s1 and s2 does not exceed 3."
+      "v": "• s consists only of lowercase English letters."
     }
   ]
 }
