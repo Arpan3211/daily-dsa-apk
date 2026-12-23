@@ -1,108 +1,46 @@
 {
-  "date": "2026-12-22",
-  "id": "3545",
-  "title": "Minimum Deletions for At Most K Distinct Characters",
-  "difficulty": "Easy",
-  "link": "https://leetcode.com/problems/minimum-deletions-for-at-most-k-distinct-characters/",
+  "date": "2026-12-23",
+  "id": "2262",
+  "title": "Total Appeal of A String",
+  "difficulty": "Hard",
+  "link": "https://leetcode.com/problems/total-appeal-of-a-string/",
   "topics": [
     "Hash Table",
     "String",
-    "Greedy",
-    "Sorting",
-    "Counting"
+    "Dynamic Programming"
   ],
   "blocks": [
     {
       "t": "text",
-      "v": "You are given a string s consisting of lowercase English letters, and an integer k."
+      "v": "The appeal of a string is the number of distinct characters found in the string."
     },
     {
       "t": "text",
-      "v": "Your task is to delete some (possibly none) of the characters in the string so that the number of distinct characters in the resulting string is at most k."
+      "v": "• For example, the appeal of \"abbca\" is 3 because it has 3 distinct characters: 'a', 'b', and 'c'."
     },
     {
       "t": "text",
-      "v": "Return the minimum number of deletions required to achieve this."
+      "v": "Given a string s, return the total appeal of all of its substrings."
+    },
+    {
+      "t": "text",
+      "v": "A substring is a contiguous sequence of characters within a string."
     },
     {
       "t": "text",
       "v": "Example 1:"
     },
     {
-      "t": "text",
-      "v": "Input: s = \"abc\", k = 2"
-    },
-    {
-      "t": "text",
-      "v": "Output: 1"
-    },
-    {
-      "t": "text",
-      "v": "Explanation:"
-    },
-    {
-      "t": "text",
-      "v": "• s has three distinct characters: 'a', 'b' and 'c', each with a frequency of 1."
-    },
-    {
-      "t": "text",
-      "v": "• Since we can have at most k = 2 distinct characters, remove all occurrences of any one character from the string."
-    },
-    {
-      "t": "text",
-      "v": "• For example, removing all occurrences of 'c' results in at most k distinct characters. Thus, the answer is 1."
+      "t": "code",
+      "v": "Input: s = \"abbca\"\nOutput: 28\nExplanation: The following are the substrings of \"abbca\":\n- Substrings of length 1: \"a\", \"b\", \"b\", \"c\", \"a\" have an appeal of 1, 1, 1, 1, and 1 respectively. The sum is 5.\n- Substrings of length 2: \"ab\", \"bb\", \"bc\", \"ca\" have an appeal of 2, 1, 2, and 2 respectively. The sum is 7.\n- Substrings of length 3: \"abb\", \"bbc\", \"bca\" have an appeal of 2, 2, and 3 respectively. The sum is 7.\n- Substrings of length 4: \"abbc\", \"bbca\" have an appeal of 3 and 3 respectively. The sum is 6.\n- Substrings of length 5: \"abbca\" has an appeal of 3. The sum is 3.\nThe total sum is 5 + 7 + 7 + 6 + 3 = 28."
     },
     {
       "t": "text",
       "v": "Example 2:"
     },
     {
-      "t": "text",
-      "v": "Input: s = \"aabb\", k = 2"
-    },
-    {
-      "t": "text",
-      "v": "Output: 0"
-    },
-    {
-      "t": "text",
-      "v": "Explanation:"
-    },
-    {
-      "t": "text",
-      "v": "• s has two distinct characters ('a' and 'b') with frequencies of 2 and 2, respectively."
-    },
-    {
-      "t": "text",
-      "v": "• Since we can have at most k = 2 distinct characters, no deletions are required. Thus, the answer is 0."
-    },
-    {
-      "t": "text",
-      "v": "Example 3:"
-    },
-    {
-      "t": "text",
-      "v": "Input: s = \"yyyzz\", k = 1"
-    },
-    {
-      "t": "text",
-      "v": "Output: 2"
-    },
-    {
-      "t": "text",
-      "v": "Explanation:"
-    },
-    {
-      "t": "text",
-      "v": "• s has two distinct characters ('y' and 'z') with frequencies of 3 and 2, respectively."
-    },
-    {
-      "t": "text",
-      "v": "• Since we can have at most k = 1 distinct character, remove all occurrences of any one character from the string."
-    },
-    {
-      "t": "text",
-      "v": "• Removing all 'z' results in at most k distinct characters. Thus, the answer is 2."
+      "t": "code",
+      "v": "Input: s = \"code\"\nOutput: 20\nExplanation: The following are the substrings of \"code\":\n- Substrings of length 1: \"c\", \"o\", \"d\", \"e\" have an appeal of 1, 1, 1, and 1 respectively. The sum is 4.\n- Substrings of length 2: \"co\", \"od\", \"de\" have an appeal of 2, 2, and 2 respectively. The sum is 6.\n- Substrings of length 3: \"cod\", \"ode\" have an appeal of 3 and 3 respectively. The sum is 6.\n- Substrings of length 4: \"code\" has an appeal of 4. The sum is 4.\nThe total sum is 4 + 6 + 6 + 4 = 20."
     },
     {
       "t": "text",
@@ -110,15 +48,11 @@
     },
     {
       "t": "text",
-      "v": "• 1 <= s.length <= 16"
+      "v": "• 1 <= s.length <= 10^5"
     },
     {
       "t": "text",
-      "v": "• 1 <= k <= 16"
-    },
-    {
-      "t": "text",
-      "v": "• s consists only of lowercase English letters."
+      "v": "• s consists of lowercase English letters."
     }
   ]
 }
