@@ -1,30 +1,25 @@
 {
-  "date": "2026-12-23",
-  "id": "2262",
-  "title": "Total Appeal of A String",
-  "difficulty": "Hard",
-  "link": "https://leetcode.com/problems/total-appeal-of-a-string/",
+  "date": "2026-12-24",
+  "id": "319",
+  "title": "Bulb Switcher",
+  "difficulty": "Medium",
+  "link": "https://leetcode.com/problems/bulb-switcher/",
   "topics": [
-    "Hash Table",
-    "String",
-    "Dynamic Programming"
+    "Math",
+    "Brainteaser"
   ],
   "blocks": [
     {
       "t": "text",
-      "v": "The appeal of a string is the number of distinct characters found in the string."
+      "v": "There are n bulbs that are initially off. You first turn on all the bulbs, then you turn off every second bulb."
     },
     {
       "t": "text",
-      "v": "• For example, the appeal of \"abbca\" is 3 because it has 3 distinct characters: 'a', 'b', and 'c'."
+      "v": "On the third round, you toggle every third bulb (turning on if it's off or turning off if it's on). For the i^th round, you toggle every i bulb. For the n^th round, you only toggle the last bulb."
     },
     {
       "t": "text",
-      "v": "Given a string s, return the total appeal of all of its substrings."
-    },
-    {
-      "t": "text",
-      "v": "A substring is a contiguous sequence of characters within a string."
+      "v": "Return the number of bulbs that are on after n rounds."
     },
     {
       "t": "text",
@@ -32,7 +27,7 @@
     },
     {
       "t": "code",
-      "v": "Input: s = \"abbca\"\nOutput: 28\nExplanation: The following are the substrings of \"abbca\":\n- Substrings of length 1: \"a\", \"b\", \"b\", \"c\", \"a\" have an appeal of 1, 1, 1, 1, and 1 respectively. The sum is 5.\n- Substrings of length 2: \"ab\", \"bb\", \"bc\", \"ca\" have an appeal of 2, 1, 2, and 2 respectively. The sum is 7.\n- Substrings of length 3: \"abb\", \"bbc\", \"bca\" have an appeal of 2, 2, and 3 respectively. The sum is 7.\n- Substrings of length 4: \"abbc\", \"bbca\" have an appeal of 3 and 3 respectively. The sum is 6.\n- Substrings of length 5: \"abbca\" has an appeal of 3. The sum is 3.\nThe total sum is 5 + 7 + 7 + 6 + 3 = 28."
+      "v": "Input: n = 3\nOutput: 1\nExplanation: At first, the three bulbs are [off, off, off].\nAfter the first round, the three bulbs are [on, on, on].\nAfter the second round, the three bulbs are [on, off, on].\nAfter the third round, the three bulbs are [on, off, off]. \nSo you should return 1 because there is only one bulb is on."
     },
     {
       "t": "text",
@@ -40,7 +35,15 @@
     },
     {
       "t": "code",
-      "v": "Input: s = \"code\"\nOutput: 20\nExplanation: The following are the substrings of \"code\":\n- Substrings of length 1: \"c\", \"o\", \"d\", \"e\" have an appeal of 1, 1, 1, and 1 respectively. The sum is 4.\n- Substrings of length 2: \"co\", \"od\", \"de\" have an appeal of 2, 2, and 2 respectively. The sum is 6.\n- Substrings of length 3: \"cod\", \"ode\" have an appeal of 3 and 3 respectively. The sum is 6.\n- Substrings of length 4: \"code\" has an appeal of 4. The sum is 4.\nThe total sum is 4 + 6 + 6 + 4 = 20."
+      "v": "Input: n = 0\nOutput: 0"
+    },
+    {
+      "t": "text",
+      "v": "Example 3:"
+    },
+    {
+      "t": "code",
+      "v": "Input: n = 1\nOutput: 1"
     },
     {
       "t": "text",
@@ -48,11 +51,7 @@
     },
     {
       "t": "text",
-      "v": "• 1 <= s.length <= 10^5"
-    },
-    {
-      "t": "text",
-      "v": "• s consists of lowercase English letters."
+      "v": "• 0 <= n <= 10^9"
     }
   ]
 }
