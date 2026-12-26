@@ -1,67 +1,103 @@
 {
-  "date": "2026-12-25",
-  "id": "672",
-  "title": "Bulb Switcher II",
-  "difficulty": "Medium",
-  "link": "https://leetcode.com/problems/bulb-switcher-ii/",
+  "date": "2026-12-26",
+  "id": "3842",
+  "title": "Toggle Light Bulbs",
+  "difficulty": "Easy",
+  "link": "https://leetcode.com/problems/toggle-light-bulbs/",
   "topics": [
-    "Math",
-    "Bit Manipulation",
-    "Depth-First Search",
-    "Breadth-First Search"
+    "Array",
+    "Hash Table",
+    "Sorting",
+    "Simulation"
   ],
   "blocks": [
     {
       "t": "text",
-      "v": "There is a room with n bulbs labeled from 1 to n that all are turned on initially, and four buttons on the wall. Each of the four buttons has a different functionality where:"
+      "v": "You are given an array bulbs of integers between 1 and 100."
     },
     {
       "t": "text",
-      "v": "• Button 1: Flips the status of all the bulbs."
+      "v": "There are 100 light bulbs numbered from 1 to 100. All of them are switched off initially."
     },
     {
       "t": "text",
-      "v": "• Button 2: Flips the status of all the bulbs with even labels (i.e., 2, 4, ...)."
+      "v": "For each element bulbs[i] in the array bulbs:"
     },
     {
       "t": "text",
-      "v": "• Button 3: Flips the status of all the bulbs with odd labels (i.e., 1, 3, ...)."
+      "v": "• If the bulbs[i]^th light bulb is currently off, switch it on."
     },
     {
       "t": "text",
-      "v": "• Button 4: Flips the status of all the bulbs with a label j = 3k + 1 where k = 0, 1, 2, ... (i.e., 1, 4, 7, 10, ...)."
+      "v": "• Otherwise, switch it off."
     },
     {
       "t": "text",
-      "v": "You must make exactly presses button presses in total. For each press, you may pick any of the four buttons to press."
-    },
-    {
-      "t": "text",
-      "v": "Given the two integers n and presses, return the number of different possible statuses after performing all presses button presses."
+      "v": "Return the list of integers denoting the light bulbs that are on in the end, sorted in ascending order. If no bulb is on, return an empty list."
     },
     {
       "t": "text",
       "v": "Example 1:"
     },
     {
-      "t": "code",
-      "v": "Input: n = 1, presses = 1\nOutput: 2\nExplanation: Status can be:\n- [off] by pressing button 1\n- [on] by pressing button 2"
+      "t": "text",
+      "v": "Input: bulbs = [10,30,20,10]"
+    },
+    {
+      "t": "text",
+      "v": "Output: [20,30]"
+    },
+    {
+      "t": "text",
+      "v": "Explanation:"
+    },
+    {
+      "t": "text",
+      "v": "• The bulbs[0] = 10^th light bulb is currently off. We switch it on."
+    },
+    {
+      "t": "text",
+      "v": "• The bulbs[1] = 30^th light bulb is currently off. We switch it on."
+    },
+    {
+      "t": "text",
+      "v": "• The bulbs[2] = 20^th light bulb is currently off. We switch it on."
+    },
+    {
+      "t": "text",
+      "v": "• The bulbs[3] = 10^th light bulb is currently on. We switch it off."
+    },
+    {
+      "t": "text",
+      "v": "• In the end, the 20^th and the 30^th light bulbs are on."
     },
     {
       "t": "text",
       "v": "Example 2:"
     },
     {
-      "t": "code",
-      "v": "Input: n = 2, presses = 1\nOutput: 3\nExplanation: Status can be:\n- [off, off] by pressing button 1\n- [on, off] by pressing button 2\n- [off, on] by pressing button 3"
+      "t": "text",
+      "v": "Input: bulbs = [100,100]"
     },
     {
       "t": "text",
-      "v": "Example 3:"
+      "v": "Output: []"
     },
     {
-      "t": "code",
-      "v": "Input: n = 3, presses = 1\nOutput: 4\nExplanation: Status can be:\n- [off, off, off] by pressing button 1\n- [on, off, on] by pressing button 2\n- [off, on, off] by pressing button 3\n- [off, on, on] by pressing button 4"
+      "t": "text",
+      "v": "Explanation:"
+    },
+    {
+      "t": "text",
+      "v": "• The bulbs[0] = 100^th light bulb is currently off. We switch it on."
+    },
+    {
+      "t": "text",
+      "v": "• The bulbs[1] = 100^th light bulb is currently on. We switch it off."
+    },
+    {
+      "t": "text",
+      "v": "• In the end, no light bulb is on."
     },
     {
       "t": "text",
@@ -69,11 +105,11 @@
     },
     {
       "t": "text",
-      "v": "• 1 <= n <= 1000"
+      "v": "• 1 <= bulbs.length <= 100"
     },
     {
       "t": "text",
-      "v": "• 0 <= presses <= 1000"
+      "v": "• 1 <= bulbs[i] <= 100"
     }
   ]
 }
