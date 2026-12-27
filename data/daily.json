@@ -1,39 +1,38 @@
 {
-  "date": "2026-12-26",
-  "id": "3842",
-  "title": "Toggle Light Bulbs",
+  "date": "2026-12-27",
+  "id": "3894",
+  "title": "Traffic Signal Color",
   "difficulty": "Easy",
-  "link": "https://leetcode.com/problems/toggle-light-bulbs/",
+  "link": "https://leetcode.com/problems/traffic-signal-color/",
   "topics": [
-    "Array",
-    "Hash Table",
-    "Sorting",
+    "Math",
+    "String",
     "Simulation"
   ],
   "blocks": [
     {
       "t": "text",
-      "v": "You are given an array bulbs of integers between 1 and 100."
+      "v": "You are given an integer timer representing the remaining time (in seconds) on a traffic signal."
     },
     {
       "t": "text",
-      "v": "There are 100 light bulbs numbered from 1 to 100. All of them are switched off initially."
+      "v": "The signal follows these rules:"
     },
     {
       "t": "text",
-      "v": "For each element bulbs[i] in the array bulbs:"
+      "v": "• If timer == 0, the signal is \"Green\""
     },
     {
       "t": "text",
-      "v": "• If the bulbs[i]^th light bulb is currently off, switch it on."
+      "v": "• If timer == 30, the signal is \"Orange\""
     },
     {
       "t": "text",
-      "v": "• Otherwise, switch it off."
+      "v": "• If 30 < timer <= 90, the signal is \"Red\""
     },
     {
       "t": "text",
-      "v": "Return the list of integers denoting the light bulbs that are on in the end, sorted in ascending order. If no bulb is on, return an empty list."
+      "v": "Return the current state of the signal. If none of the above conditions are met, return \"Invalid\"."
     },
     {
       "t": "text",
@@ -41,11 +40,11 @@
     },
     {
       "t": "text",
-      "v": "Input: bulbs = [10,30,20,10]"
+      "v": "Input: timer = 60"
     },
     {
       "t": "text",
-      "v": "Output: [20,30]"
+      "v": "Output: \"Red\""
     },
     {
       "t": "text",
@@ -53,23 +52,7 @@
     },
     {
       "t": "text",
-      "v": "• The bulbs[0] = 10^th light bulb is currently off. We switch it on."
-    },
-    {
-      "t": "text",
-      "v": "• The bulbs[1] = 30^th light bulb is currently off. We switch it on."
-    },
-    {
-      "t": "text",
-      "v": "• The bulbs[2] = 20^th light bulb is currently off. We switch it on."
-    },
-    {
-      "t": "text",
-      "v": "• The bulbs[3] = 10^th light bulb is currently on. We switch it off."
-    },
-    {
-      "t": "text",
-      "v": "• In the end, the 20^th and the 30^th light bulbs are on."
+      "v": "Since timer = 60, and 30 < timer <= 90, the answer is \"Red\"."
     },
     {
       "t": "text",
@@ -77,11 +60,11 @@
     },
     {
       "t": "text",
-      "v": "Input: bulbs = [100,100]"
+      "v": "Input: timer = 5"
     },
     {
       "t": "text",
-      "v": "Output: []"
+      "v": "Output: \"Invalid\""
     },
     {
       "t": "text",
@@ -89,15 +72,7 @@
     },
     {
       "t": "text",
-      "v": "• The bulbs[0] = 100^th light bulb is currently off. We switch it on."
-    },
-    {
-      "t": "text",
-      "v": "• The bulbs[1] = 100^th light bulb is currently on. We switch it off."
-    },
-    {
-      "t": "text",
-      "v": "• In the end, no light bulb is on."
+      "v": "Since timer = 5, it does not satisfy any of the given conditions, the answer is \"Invalid\"."
     },
     {
       "t": "text",
@@ -105,11 +80,7 @@
     },
     {
       "t": "text",
-      "v": "• 1 <= bulbs.length <= 100"
-    },
-    {
-      "t": "text",
-      "v": "• 1 <= bulbs[i] <= 100"
+      "v": "• 0 <= timer <= 1000"
     }
   ]
 }
