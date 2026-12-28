@@ -1,38 +1,41 @@
 {
-  "date": "2026-12-27",
-  "id": "3894",
-  "title": "Traffic Signal Color",
-  "difficulty": "Easy",
-  "link": "https://leetcode.com/problems/traffic-signal-color/",
+  "date": "2026-12-28",
+  "id": "3964",
+  "title": "Minimum Lights to Illuminate a Road",
+  "difficulty": "Medium",
+  "link": "https://leetcode.com/problems/minimum-lights-to-illuminate-a-road/",
   "topics": [
-    "Math",
-    "String",
-    "Simulation"
+    "Array",
+    "Prefix Sum"
   ],
   "blocks": [
     {
       "t": "text",
-      "v": "You are given an integer timer representing the remaining time (in seconds) on a traffic signal."
+      "v": "You are given an integer array lights of length n, representing positions 0 through n - 1 on a road."
     },
     {
       "t": "text",
-      "v": "The signal follows these rules:"
+      "v": "For each position i:"
     },
     {
       "t": "text",
-      "v": "• If timer == 0, the signal is \"Green\""
+      "v": "• If lights[i] = v, where v > 0, there is a working bulb at position i that illuminates every position from max(0, i - v) to min(n - 1, i + v), inclusive."
     },
     {
       "t": "text",
-      "v": "• If timer == 30, the signal is \"Orange\""
+      "v": "• If lights[i] = 0, there is no working bulb at position i."
     },
     {
       "t": "text",
-      "v": "• If 30 < timer <= 90, the signal is \"Red\""
+      "v": "A position is visible if it is illuminated by at least one working bulb."
     },
     {
       "t": "text",
-      "v": "Return the current state of the signal. If none of the above conditions are met, return \"Invalid\"."
+      "v": "You may install additional bulbs at any positions. Each additional bulb installed at position j illuminates positions from max(0, j - 1) to min(n - 1, j + 1), inclusive."
+    },
+    {
+      "t": "text",
+      "v": "Return the minimum number of additional bulbs required to make every position on the road visible."
     },
     {
       "t": "text",
@@ -40,11 +43,11 @@
     },
     {
       "t": "text",
-      "v": "Input: timer = 60"
+      "v": "Input: lights = [0,0,0,0]"
     },
     {
       "t": "text",
-      "v": "Output: \"Red\""
+      "v": "Output: 2"
     },
     {
       "t": "text",
@@ -52,7 +55,19 @@
     },
     {
       "t": "text",
-      "v": "Since timer = 60, and 30 < timer <= 90, the answer is \"Red\"."
+      "v": "One optimal placement is:"
+    },
+    {
+      "t": "text",
+      "v": "• Install an additional bulb at position 1, illuminating positions [0, 1, 2]."
+    },
+    {
+      "t": "text",
+      "v": "• Install an additional bulb at position 3, illuminating positions [2, 3]."
+    },
+    {
+      "t": "text",
+      "v": "Therefore, the minimum number of additional bulbs required is 2."
     },
     {
       "t": "text",
@@ -60,11 +75,11 @@
     },
     {
       "t": "text",
-      "v": "Input: timer = 5"
+      "v": "Input: lights = [0,0,0,2,0]"
     },
     {
       "t": "text",
-      "v": "Output: \"Invalid\""
+      "v": "Output: 1"
     },
     {
       "t": "text",
@@ -72,7 +87,15 @@
     },
     {
       "t": "text",
-      "v": "Since timer = 5, it does not satisfy any of the given conditions, the answer is \"Invalid\"."
+      "v": "• Since lights[3] = 2, the working bulb at position 3 illuminates positions [1, 2, 3, 4]."
+    },
+    {
+      "t": "text",
+      "v": "• Installing an additional bulb at position 1 illuminates positions [0, 1, 2], making every position visible."
+    },
+    {
+      "t": "text",
+      "v": "• Therefore, the minimum number of additional bulbs required is 1."
     },
     {
       "t": "text",
@@ -80,7 +103,11 @@
     },
     {
       "t": "text",
-      "v": "• 0 <= timer <= 1000"
+      "v": "• 1 <= n == lights.length <= 10^5"
+    },
+    {
+      "t": "text",
+      "v": "• 0 <= lights[i] <= n"
     }
   ]
 }
