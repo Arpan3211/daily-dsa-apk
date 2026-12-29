@@ -1,41 +1,37 @@
 {
-  "date": "2026-12-28",
-  "id": "3964",
-  "title": "Minimum Lights to Illuminate a Road",
-  "difficulty": "Medium",
-  "link": "https://leetcode.com/problems/minimum-lights-to-illuminate-a-road/",
+  "date": "2026-12-29",
+  "id": "3530",
+  "title": "Maximum Profit from Valid Topological Order in DAG",
+  "difficulty": "Hard",
+  "link": "https://leetcode.com/problems/maximum-profit-from-valid-topological-order-in-dag/",
   "topics": [
     "Array",
-    "Prefix Sum"
+    "Dynamic Programming",
+    "Bit Manipulation",
+    "Graph Theory",
+    "Topological Sort",
+    "Bitmask"
   ],
   "blocks": [
     {
       "t": "text",
-      "v": "You are given an integer array lights of length n, representing positions 0 through n - 1 on a road."
+      "v": "You are given a Directed Acyclic Graph (DAG) with n nodes labeled from 0 to n - 1, represented by a 2D array edges, where edges[i] = [ui, vi] indicates a directed edge from node ui to vi. Each node has an associated score given in an array score, where score[i] represents the score of node i."
     },
     {
       "t": "text",
-      "v": "For each position i:"
+      "v": "You must process the nodes in a valid topological order. Each node is assigned a 1-based position in the processing order."
     },
     {
       "t": "text",
-      "v": "• If lights[i] = v, where v > 0, there is a working bulb at position i that illuminates every position from max(0, i - v) to min(n - 1, i + v), inclusive."
+      "v": "The profit is calculated by summing up the product of each node's score and its position in the ordering."
     },
     {
       "t": "text",
-      "v": "• If lights[i] = 0, there is no working bulb at position i."
+      "v": "Return the maximum possible profit achievable with an optimal topological order."
     },
     {
       "t": "text",
-      "v": "A position is visible if it is illuminated by at least one working bulb."
-    },
-    {
-      "t": "text",
-      "v": "You may install additional bulbs at any positions. Each additional bulb installed at position j illuminates positions from max(0, j - 1) to min(n - 1, j + 1), inclusive."
-    },
-    {
-      "t": "text",
-      "v": "Return the minimum number of additional bulbs required to make every position on the road visible."
+      "v": "A topological order of a DAG is a linear ordering of its nodes such that for every directed edge u → v, node u comes before v in the ordering."
     },
     {
       "t": "text",
@@ -43,11 +39,11 @@
     },
     {
       "t": "text",
-      "v": "Input: lights = [0,0,0,0]"
+      "v": "Input: n = 2, edges = [[0,1]], score = [2,3]"
     },
     {
       "t": "text",
-      "v": "Output: 2"
+      "v": "Output: 8"
     },
     {
       "t": "text",
@@ -55,19 +51,15 @@
     },
     {
       "t": "text",
-      "v": "One optimal placement is:"
+      "v": "Node 1 depends on node 0, so a valid order is [0, 1]."
     },
     {
       "t": "text",
-      "v": "• Install an additional bulb at position 1, illuminating positions [0, 1, 2]."
+      "v": "Node Processing Order Score Multiplier Profit Calculation 0 1st 2 1 2 × 1 = 2 1 2nd 3 2 3 × 2 = 6"
     },
     {
       "t": "text",
-      "v": "• Install an additional bulb at position 3, illuminating positions [2, 3]."
-    },
-    {
-      "t": "text",
-      "v": "Therefore, the minimum number of additional bulbs required is 2."
+      "v": "The maximum total profit achievable over all valid topological orders is 2 + 6 = 8."
     },
     {
       "t": "text",
@@ -75,11 +67,11 @@
     },
     {
       "t": "text",
-      "v": "Input: lights = [0,0,0,2,0]"
+      "v": "Input: n = 3, edges = [[0,1],[0,2]], score = [1,6,3]"
     },
     {
       "t": "text",
-      "v": "Output: 1"
+      "v": "Output: 25"
     },
     {
       "t": "text",
@@ -87,15 +79,15 @@
     },
     {
       "t": "text",
-      "v": "• Since lights[3] = 2, the working bulb at position 3 illuminates positions [1, 2, 3, 4]."
+      "v": "Nodes 1 and 2 depend on node 0, so the most optimal valid order is [0, 2, 1]."
     },
     {
       "t": "text",
-      "v": "• Installing an additional bulb at position 1 illuminates positions [0, 1, 2], making every position visible."
+      "v": "Node Processing Order Score Multiplier Profit Calculation 0 1st 1 1 1 × 1 = 1 2 2nd 3 2 3 × 2 = 6 1 3rd 6 3 6 × 3 = 18"
     },
     {
       "t": "text",
-      "v": "• Therefore, the minimum number of additional bulbs required is 1."
+      "v": "The maximum total profit achievable over all valid topological orders is 1 + 6 + 18 = 25."
     },
     {
       "t": "text",
@@ -103,11 +95,35 @@
     },
     {
       "t": "text",
-      "v": "• 1 <= n == lights.length <= 10^5"
+      "v": "• 1 <= n == score.length <= 22"
     },
     {
       "t": "text",
-      "v": "• 0 <= lights[i] <= n"
+      "v": "• 1 <= score[i] <= 10^5"
+    },
+    {
+      "t": "text",
+      "v": "• 0 <= edges.length <= n * (n - 1) / 2"
+    },
+    {
+      "t": "text",
+      "v": "• edges[i] == [ui, vi] denotes a directed edge from ui to vi."
+    },
+    {
+      "t": "text",
+      "v": "• 0 <= ui, vi < n"
+    },
+    {
+      "t": "text",
+      "v": "• ui != vi"
+    },
+    {
+      "t": "text",
+      "v": "• The input graph is guaranteed to be a DAG."
+    },
+    {
+      "t": "text",
+      "v": "• There are no duplicate edges."
     }
   ]
 }
