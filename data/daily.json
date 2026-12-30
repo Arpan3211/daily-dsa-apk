@@ -1,93 +1,51 @@
 {
-  "date": "2026-12-29",
-  "id": "3530",
-  "title": "Maximum Profit from Valid Topological Order in DAG",
-  "difficulty": "Hard",
-  "link": "https://leetcode.com/problems/maximum-profit-from-valid-topological-order-in-dag/",
+  "date": "2026-12-30",
+  "id": "2053",
+  "title": "Kth Distinct String in an Array",
+  "difficulty": "Easy",
+  "link": "https://leetcode.com/problems/kth-distinct-string-in-an-array/",
   "topics": [
     "Array",
-    "Dynamic Programming",
-    "Bit Manipulation",
-    "Graph Theory",
-    "Topological Sort",
-    "Bitmask"
+    "Hash Table",
+    "String",
+    "Counting"
   ],
   "blocks": [
     {
       "t": "text",
-      "v": "You are given a Directed Acyclic Graph (DAG) with n nodes labeled from 0 to n - 1, represented by a 2D array edges, where edges[i] = [ui, vi] indicates a directed edge from node ui to vi. Each node has an associated score given in an array score, where score[i] represents the score of node i."
+      "v": "A distinct string is a string that is present only once in an array."
     },
     {
       "t": "text",
-      "v": "You must process the nodes in a valid topological order. Each node is assigned a 1-based position in the processing order."
+      "v": "Given an array of strings arr, and an integer k, return the k^th distinct string present in arr. If there are fewer than k distinct strings, return an empty string \"\"."
     },
     {
       "t": "text",
-      "v": "The profit is calculated by summing up the product of each node's score and its position in the ordering."
-    },
-    {
-      "t": "text",
-      "v": "Return the maximum possible profit achievable with an optimal topological order."
-    },
-    {
-      "t": "text",
-      "v": "A topological order of a DAG is a linear ordering of its nodes such that for every directed edge u → v, node u comes before v in the ordering."
+      "v": "Note that the strings are considered in the order in which they appear in the array."
     },
     {
       "t": "text",
       "v": "Example 1:"
     },
     {
-      "t": "text",
-      "v": "Input: n = 2, edges = [[0,1]], score = [2,3]"
-    },
-    {
-      "t": "text",
-      "v": "Output: 8"
-    },
-    {
-      "t": "text",
-      "v": "Explanation:"
-    },
-    {
-      "t": "text",
-      "v": "Node 1 depends on node 0, so a valid order is [0, 1]."
-    },
-    {
-      "t": "text",
-      "v": "Node Processing Order Score Multiplier Profit Calculation 0 1st 2 1 2 × 1 = 2 1 2nd 3 2 3 × 2 = 6"
-    },
-    {
-      "t": "text",
-      "v": "The maximum total profit achievable over all valid topological orders is 2 + 6 = 8."
+      "t": "code",
+      "v": "Input: arr = [\"d\",\"b\",\"c\",\"b\",\"c\",\"a\"], k = 2\nOutput: \"a\"\nExplanation:\nThe only distinct strings in arr are \"d\" and \"a\".\n\"d\" appears 1^st, so it is the 1^st distinct string.\n\"a\" appears 2^nd, so it is the 2^nd distinct string.\nSince k == 2, \"a\" is returned. "
     },
     {
       "t": "text",
       "v": "Example 2:"
     },
     {
-      "t": "text",
-      "v": "Input: n = 3, edges = [[0,1],[0,2]], score = [1,6,3]"
+      "t": "code",
+      "v": "Input: arr = [\"aaa\",\"aa\",\"a\"], k = 1\nOutput: \"aaa\"\nExplanation:\nAll strings in arr are distinct, so the 1^st string \"aaa\" is returned."
     },
     {
       "t": "text",
-      "v": "Output: 25"
+      "v": "Example 3:"
     },
     {
-      "t": "text",
-      "v": "Explanation:"
-    },
-    {
-      "t": "text",
-      "v": "Nodes 1 and 2 depend on node 0, so the most optimal valid order is [0, 2, 1]."
-    },
-    {
-      "t": "text",
-      "v": "Node Processing Order Score Multiplier Profit Calculation 0 1st 1 1 1 × 1 = 1 2 2nd 3 2 3 × 2 = 6 1 3rd 6 3 6 × 3 = 18"
-    },
-    {
-      "t": "text",
-      "v": "The maximum total profit achievable over all valid topological orders is 1 + 6 + 18 = 25."
+      "t": "code",
+      "v": "Input: arr = [\"a\",\"b\",\"a\"], k = 3\nOutput: \"\"\nExplanation:\nThe only distinct string is \"b\". Since there are fewer than 3 distinct strings, we return an empty string \"\"."
     },
     {
       "t": "text",
@@ -95,35 +53,15 @@
     },
     {
       "t": "text",
-      "v": "• 1 <= n == score.length <= 22"
+      "v": "• 1 <= k <= arr.length <= 1000"
     },
     {
       "t": "text",
-      "v": "• 1 <= score[i] <= 10^5"
+      "v": "• 1 <= arr[i].length <= 5"
     },
     {
       "t": "text",
-      "v": "• 0 <= edges.length <= n * (n - 1) / 2"
-    },
-    {
-      "t": "text",
-      "v": "• edges[i] == [ui, vi] denotes a directed edge from ui to vi."
-    },
-    {
-      "t": "text",
-      "v": "• 0 <= ui, vi < n"
-    },
-    {
-      "t": "text",
-      "v": "• ui != vi"
-    },
-    {
-      "t": "text",
-      "v": "• The input graph is guaranteed to be a DAG."
-    },
-    {
-      "t": "text",
-      "v": "• There are no duplicate edges."
+      "v": "• arr[i] consists of lowercase English letters."
     }
   ]
 }
