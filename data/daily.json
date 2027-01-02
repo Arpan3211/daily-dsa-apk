@@ -1,25 +1,21 @@
 {
-  "date": "2027-01-01",
-  "id": "278",
-  "title": "First Bad Version",
+  "date": "2027-01-02",
+  "id": "1796",
+  "title": "Second Largest Digit in a String",
   "difficulty": "Easy",
-  "link": "https://leetcode.com/problems/first-bad-version/",
+  "link": "https://leetcode.com/problems/second-largest-digit-in-a-string/",
   "topics": [
-    "Binary Search",
-    "Interactive"
+    "Hash Table",
+    "String"
   ],
   "blocks": [
     {
       "t": "text",
-      "v": "You are a product manager and currently leading a team to develop a new product. Unfortunately, the latest version of your product fails the quality check. Since each version is developed based on the previous version, all the versions after a bad version are also bad."
+      "v": "Given an alphanumeric string s, return the second largest numerical digit that appears in s, or -1 if it does not exist."
     },
     {
       "t": "text",
-      "v": "Suppose you have n versions [1, 2, ..., n] and you want to find out the first bad one, which causes all the following ones to be bad."
-    },
-    {
-      "t": "text",
-      "v": "You are given an API bool isBadVersion(version) which returns whether version is bad. Implement a function to find the first bad version. You should minimize the number of calls to the API."
+      "v": "An alphanumeric string is a string consisting of lowercase English letters and digits."
     },
     {
       "t": "text",
@@ -27,7 +23,7 @@
     },
     {
       "t": "code",
-      "v": "Input: n = 5, bad = 4\nOutput: 4\nExplanation:\ncall isBadVersion(3) -> false\ncall isBadVersion(5) -> true\ncall isBadVersion(4) -> true\nThen 4 is the first bad version."
+      "v": "Input: s = \"dfa12321afd\"\nOutput: 2\nExplanation: The digits that appear in s are [1, 2, 3]. The second largest digit is 2."
     },
     {
       "t": "text",
@@ -35,7 +31,7 @@
     },
     {
       "t": "code",
-      "v": "Input: n = 1, bad = 1\nOutput: 1"
+      "v": "Input: s = \"abc1111\"\nOutput: -1\nExplanation: The digits that appear in s are [1]. There is no second largest digit. "
     },
     {
       "t": "text",
@@ -43,7 +39,11 @@
     },
     {
       "t": "text",
-      "v": "• 1 <= bad <= n <= 2^31 - 1"
+      "v": "• 1 <= s.length <= 500"
+    },
+    {
+      "t": "text",
+      "v": "• s consists of only lowercase English letters and digits."
     }
   ]
 }
